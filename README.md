@@ -2,7 +2,7 @@
 
 **Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği — Bitirme Projesi**  
 **Proje:** Uzay ve Astronomi Eğitiminde SLM ve RAG Tabanlı Etkileşimli Öğrenme ve Test Sistemi (AstroTutor AI)  
-**Hazırlayan:** Eda GÖGEBAKAN (2211012069) · **Danışman:** Asim Sinan YÜKSEL
+**Hazırlayan:** Eda GÖGEBAKAN (2211012069) · **Danışman:** Asım Sinan YÜKSEL
 
 AstroTutor-AI, `Qwen/Qwen3-1.7B-Base` küçük dil modelini iki aşamalı eğitim (**CPT → SFT**) ile uzay ve astronomi eğitimine uyarlayan, aynı mimari ve değerlendirme cetveliyle **dört sistemi (`S0`, `S1`, `S2`, `S3`)** sistematik biçimde kıyaslayan uçtan uca bir bitirme projesidir.
 

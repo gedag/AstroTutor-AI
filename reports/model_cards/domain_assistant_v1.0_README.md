@@ -152,4 +152,4 @@ print(answer)
 
 - **v1.0 (03.12.2026):** İlk kararlı `Domain Assistant v1.0` (`S3`) sürümü — SFT v2.1 (`trainable_token_indices`, `best_step=378`, `eval_loss=1,5270`), merge, 200 soruluk tam kör değerlendirme, 57-ders MMLU (`%62,89`, Astronomy `%74,34`) ve 72/72 hata analizi tamamlandı.
 - **Hazırlayan:** Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği
-- **Proje Danışmanı:** Asim Sinan Yüksel
+- **Proje Danışmanı:** Asım Sinan Yüksel

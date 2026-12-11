@@ -101,4 +101,4 @@ Her örnek kaynağının lisansını `license` alanında taşır. Stack Exchange
 - `step_by_step_problem_solving` türünde incelenen 10 örneğin 3 tanesi sorunlu bulunup çıkarılmıştır.
 
 ## Hazırlayan
-Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. Danışman: Asim Sinan Yüksel.
+Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. Danışman: Asım Sinan Yüksel.

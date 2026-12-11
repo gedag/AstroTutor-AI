@@ -120,4 +120,4 @@ print(tokenizer.decode(out[0], skip_special_tokens=True))
 
 - **v1.0 (02.12.2026):** İlk kararlı `Domain Base v1.0` (`S2`) sürümü — CPT (`829` adım) tamamlandı, merge edildi ve `S0` vs `S2` perplexity + 57-ders MMLU ile doğrulandı.
 - **Hazırlayan:** Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği
-- **Proje Danışmanı:** Asim Sinan Yüksel
+- **Proje Danışmanı:** Asım Sinan Yüksel

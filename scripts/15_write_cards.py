@@ -421,7 +421,7 @@ def dataset_card() -> None:
            "`pip install -r requirements.txt` ardından `python run_pipeline.py --corpus`. Ayrıntı: [README.md](README.md).", "",
            "## Hazırlayan",
            "Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. "
-           "Danışman: Asim Sinan Yüksel."]
+           "Danışman: Asım Sinan Yüksel."]
     (ROOT / "DATASET_CARD.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     log.info("DATASET_CARD.md yazıldı")
 
@@ -660,7 +660,7 @@ def instruction_card(out_dir=None) -> None:
             "- `step_by_step_problem_solving` örneklerinde sayısal hesap yerine kavramsal adım sıralaması görülebilir."), "",
            "## Hazırlayan",
            "Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. "
-           "Danışman: Asim Sinan Yüksel."]
+           "Danışman: Asım Sinan Yüksel."]
     target_dir = ROOT if out_dir is None else out_dir
     (target_dir / "INSTRUCTION_CARD.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     log.info("INSTRUCTION_CARD.md yazıldı")

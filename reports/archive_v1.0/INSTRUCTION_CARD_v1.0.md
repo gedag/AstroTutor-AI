@@ -103,4 +103,4 @@ Her örnek kaynağının lisansını `license` alanında taşır. Stack Exchange
 - Yargıç yalnız %10'luk örneklemde çalıştı; örneklem dışındaki lite üretimi örneklerin bir kısmında benzer kusurlar kalmış olabilir (tahmini oran yukarıda). Final dönemi eğitiminden önce ek yargıçla temizlenmesi planlanmıştır (v1.1).
 
 ## Hazırlayan
-Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. Danışman: Asim Sinan Yüksel.
+Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. Danışman: Asım Sinan Yüksel.

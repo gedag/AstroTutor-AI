@@ -19,7 +19,7 @@ cleaning öncesi/sonrası · 10 Tekrar ayıklama · 11 Veri erimesi · 12 Final 
 
 ## 1. Proje ve hazırlayan
 - **AstroTutor AI** — Uzay ve Astronomi Eğitiminde SLM ve RAG Tabanlı Etkileşimli Öğrenme ve Test Sistemi
-- Eda GÖGEBAKAN (2211012069) · Danışman: Asim Sinan YÜKSEL · SDÜ Bilgisayar Mühendisliği
+- Eda GÖGEBAKAN (2211012069) · Danışman: Asım Sinan YÜKSEL · SDÜ Bilgisayar Mühendisliği
 - Vize hedefi: iki eğitime hazır veri seti — **Domain Corpus v1.0** (CPT/DAPT) ve **Instruction Dataset v1.0** (SFT)
 
 ## 2. Alan ve amaç

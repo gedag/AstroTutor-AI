@@ -96,4 +96,4 @@ Bu corpus bir bilgi tabanı veya doğruluk garantisi değildir; üzerinde eğiti
 `pip install -r requirements.txt` ardından `python run_pipeline.py --corpus`. Ayrıntı: [README.md](README.md).
 
 ## Hazırlayan
-Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. Danışman: Asim Sinan Yüksel.
+Eda Gögebakan (2211012069) — Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği. Danışman: Asım Sinan Yüksel.

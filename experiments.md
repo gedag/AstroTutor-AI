@@ -1353,7 +1353,7 @@ Tam üretim başladıktan sonra yapılan denetimde üç sorun bulundu; döngü d
 ## 11.12.2026 — Final Teslimat Belgeleri ve HF `astrotutor-sdu` Organizasyonu Transferi
 
 - **Private HF Organizasyonu (`astrotutor-sdu`):** Kişisel HF depolarında dış kullanıcıya `Read` erişimi tanımlanamadığı
-  için danışman (`Asim Sinan Yüksel`) erişimi amacıyla ücretsiz `astrotutor-sdu` organizasyonu oluşturuldu ve iki final
+  için danışman (`Asım Sinan Yüksel`) erişimi amacıyla ücretsiz `astrotutor-sdu` organizasyonu oluşturuldu ve iki final
   merge edilmiş model private olarak taşındı:
   - `https://huggingface.co/astrotutor-sdu/astrotutor-domain-base-v1.0` (`S2`, 3,20 GB, private)
   - `https://huggingface.co/astrotutor-sdu/astrotutor-domain-assistant-v1.0` (`S3`, 3,20 GB, private)

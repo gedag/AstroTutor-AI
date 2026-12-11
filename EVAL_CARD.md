@@ -1,7 +1,7 @@
 # AstroTutor-AI — Değerlendirme Seti Kartı (`EVAL_CARD.md`)
 
 **Proje:** Uzay ve Astronomi Eğitiminde SLM ve RAG Tabanlı Etkileşimli Öğrenme ve Test Sistemi (AstroTutor AI)  
-**Hazırlayan:** Eda GÖGEBAKAN (2211012069) · **Danışman:** Asim Sinan YÜKSEL  
+**Hazırlayan:** Eda GÖGEBAKAN (2211012069) · **Danışman:** Asım Sinan YÜKSEL  
 **Kurum:** Süleyman Demirel Üniversitesi, Bilgisayar Mühendisliği  
 **Değerlendirme Seti Sürümü:** `Evaluation Dataset v1.0` (`eval/eval_v1.0.jsonl`, 30.11.2026 — eğitimden **önce** donduruldu)
 
