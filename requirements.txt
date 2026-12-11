@@ -1,16 +1,31 @@
+# ==============================================================================
+# AstroTutor-AI — Kütüphane Bağımlılıkları (Vize + Final Dönemi)
+# ==============================================================================
+
+# --- Final Dönemi: Model Eğitimi (CPT / SFT) ve Değerlendirme (Final Rehberi §3) ---
+# Colab / Kaggle Tesla T4 GPU üzerinde doğrulanmış sabit sürümler
+# Not: Colab/Kaggle'da peft==0.21.2 ile çakışan eski torchao kaldırılmalıdır:
+#      pip uninstall -y torchao
+transformers==5.22.1
+trl==1.17.1
+peft==0.21.2
+datasets==5.1.0
+accelerate==1.15.0
+lm-eval==0.4.13
+tensorboard>=2.17
+huggingface_hub>=0.25
+tokenizers>=0.20
+jinja2>=3.1
+
+# --- Vize Dönemi: Veri Toplama, Temizleme, Doğrulama ve Görselleştirme ---
 requests>=2.32
 beautifulsoup4>=4.12
 lxml>=5.2
 trafilatura>=1.12
 pymupdf>=1.24
 pdfplumber>=0.11
-datasets>=3.0
-huggingface_hub>=0.25
 datasketch>=1.6
 lingua-language-detector>=2.0
-transformers>=4.45
-tokenizers>=0.20
-jinja2>=3.1
 google-genai>=1.0
 pyyaml>=6.0
 pandas>=2.2

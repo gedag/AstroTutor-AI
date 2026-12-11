@@ -1112,3 +1112,252 @@ Tam üretim başladıktan sonra yapılan denetimde üç sorun bulundu; döngü d
   - `validate_datasets.py`: **18/18 BAŞARILI** (`0` eksik alan, `0` split çakışması, `0` CPT↔SFT uyumsuzluğu, `0` eval
     8-gram örtüşmesi, `Qwen/Qwen3-1.7B` chat template + token kontrolü: hatalı `0`, medyan `242`, p95 `505`, maks `934`,
     `1024 üzeri = 0`). Final eğitim aşamasına (Colab `Qwen/Qwen3-1.7B` CPT + SFT) hazır.
+
+## 30.11.2026 — Final Dönemi Adım 1: Evaluation Dataset v1.0 tamamlandı (200 soru, 0 sızıntı)
+
+- **Ön sızıntı denetimi (`instruction/test.jsonl` 133 soru vs `instruction/train.jsonl` 3.011 soru):** Birebir eşleşme
+  **0**; 8-gram taramasında 1 gerçek içerik örtüşmesi yakalandı (`INS_02991` ↔ `INS_03144`, aynı Stack Exchange başlığı:
+  *"Is the moon moving further away from Earth and closer..."*). `INS_02991` dışlandı (`132` temiz `instruction_test`
+  kaldı); kalan 27 8-gram eşleşmesinin tamamı farklı kaynak dokümanlardaki genel görev kalıplarıydı (içerik sızıntısı: 0).
+- **68 elle yazılmış gerçek kullanıcı tarzı İngilizce soru (`eval/handwritten_v1.0.jsonl`):** Tüm 10 görev türünde
+  en az 15 soru koşulunu sağlamak üzere eksik türler güçlendirildi (`step_by_step_problem_solving` +12,
+  `out_of_scope_refusal` +12 [4 alan dışı + 4 canlı/kişisel bilgi + 4 yeni yanlış öncül], `classification` +10,
+  `cause_effect` +6, `summarization` +6, `comparison` +5, `question_answering` +5, `definition_explanation` +4,
+  `mcq_generation` +4, `leveled_explanation` +4). İlk birleştirmede `EVAL_169` (Io volkanizması) sorusu `train`
+  `INS_01901` ile 8-gram örtüştüğü için Satürn halkalarının ~15 yıllık kenardan görünme sorusuyla (`HW_037`) değiştirildi.
+- **Birleştirme ve doğrulama (`scripts/17_build_eval.py` → `eval/eval_v1.0.jsonl`, `reports/eval_v1.0_report.md`):**
+  - **200 soru** (`132 instruction_test + 68 elle_yazildi`; seviye: `beginner` 64, `intermediate` 71, `advanced` 65;
+    her görev türü `16–27` aralığında).
+  - **10/10 bitiş ölçütü `[OK]`:** şema hatası `0`, MCQ JSON hatası `0`, eval içi tekrar `0`, train/val birebir `0`,
+    elle yazılmış 8-gram vs train `0` ve vs validation `0`, test içerik 8-gram `0`.
+  - `Qwen/Qwen3-1.7B` (`enable_thinking=False`) token uzunluğu: soru+sistem medyan `69` / maks `278`; toplam maks `497`
+    (`>1024`: `0`). Eda onayıyla Google Drive `bitirme/eval/eval_v1.0.jsonl` konumuna yüklendi.
+
+## 01.12.2026 — Final Dönemi Adım 2: Hazır Modellerin (S0 & S1) Baseline Ölçümü tamamlandı
+
+- **Ortam & defter:** `notebooks/02_final_step2_baseline_S0_S1.ipynb`, Google Colab Tesla T4 GPU (`fp16`), sabit
+  sürümler (`transformers==5.22.1`, `trl==1.17.1`, `peft==0.21.2`, `datasets==5.1.0`, `accelerate==1.15.0`,
+  `lm-eval==0.4.13`), sabit sistem mesajı (`"You are AstroTutor, an assistant that helps students learn space and
+  astronomy in English."`).
+- **Genel İngilizce test metni (`bitirme/eval/genel_test.jsonl`):** `wikimedia/wikipedia` (`20231101.en`, `streaming=True`,
+  `seed=42`) akışından rastgele 300 makale (`≥ 1.000` karakter, corpus başlık/URL'leri ile 0 örtüşme).
+- **Ölçüm sonuçları (`bitirme/eval/sonuclar.json`, 7/7 bitiş ölçütü `[OK]`):**
+  - **`S0` (`Qwen/Qwen3-1.7B-Base`):**
+    - `S0_alan_ppl` (`test.jsonl` ilk 300 doküman, 1.024-token parçalama): **`9,3041`**
+    - `S0_genel_ppl` (`genel_test.jsonl` 300 makale, 1.024-token parçalama): **`10,4401`**
+    - `S0_mmlu` (tam 57 derslik İngilizce MMLU, 5-shot, `batch_size=4`): **`%62,65`** (makro 57 ders: `%65,12`;
+      `mmlu_astronomy`: `%72,37`; gruplar: STEM `%61,72`, Humanities `%53,62`, Social Sciences `%72,57`, Other `%67,46`)
+  - **`S1` (`Qwen/Qwen3-1.7B`):**
+    - `S1_mmlu` (aynı 5-shot MMLU ayarları): **`%60,30`** (makro: `%62,42`; `mmlu_astronomy`: `%70,39`; gruplar: STEM
+      `%59,37`, Humanities `%52,90`, Social Sciences `%68,48`, Other `%64,34`). *(Not: 5-shot tamamlama biçimli
+      log-olabilirlik ölçümünde instruct modelin base modelin ~2,35 puan altında kalması beklenen hizalama bedelidir.)*
+    - **`bitirme/eval/cevaplar_S1.jsonl`:** 200/200 soruya deterministik cevap üretildi (`enable_thinking=False`,
+      `do_sample=False`, `max_new_tokens=512`, `eos_token_id=<|im_end|>`): boş cevap `0`, `<think>` sızıntısı `0`,
+      `<|im_end|>` ile temiz duran `118/200` (82 cevap `S1`'in uzun anlatım eğilimi nedeniyle 512 token sınırına ulaştı;
+      adil karşılaştırma için Adım 7'de `S3` de birebir aynı `512` token sınırı ve ayarlarla ölçülecek).
+
+## 01.12.2026 — Final Dönemi Adım 3: CPT Verisi Hazırlandı (%90 Alan + %10 Genel İngilizce Replay)
+
+- **Defter:** `notebooks/03_final_step3_cpt_data.ipynb` (`Qwen/Qwen3-1.7B-Base` tokenizer, `seed=42`, replay akışı `seed=142`).
+- **Alan verisi (`train.jsonl`):** **13.223 doküman**, **12.193.842 token** (`20M` üst sınırının altında olduğu için
+  Domain Corpus v2.0 eğitim kümesinin **%100'ü** kesilmeden kullanıldı).
+- **Genel İngilizce replay (`wikimedia/wikipedia`, `20231101.en`, `streaming=True`):** **647 makale**,
+  **1.355.940 token** (`%10,01` replay oranı — hedef `%10,0`).
+- **Çıktılar (`bitirme/data/final/`):**
+  - `cpt_train.jsonl`: **13.870 doküman**, **13.549.782 token** (~`13.232` adet 1.024-token paketli blok, `eff_bs=16`
+    ile ~**827 adım**; yalnız `{"text"}` şeması).
+  - `cpt_validation.jsonl`: `validation.jsonl` içinden rastgele **300 doküman** (**268.176 token**).
+  - `cpt_data_summary.json`: kesin istatistikler ve replay Wikipedia kimlik kayıtları.
+- **Bitiş & sızıntı doğrulaması (6/6 `[OK]`):** `eval/genel_test.jsonl` (300 makale), `validation.jsonl` (735 doküman)
+  ve `test.jsonl` (725 doküman) ile birebir örtüşme **0**.
+
+## 02.12.2026 — Final Dönemi Adım 4: CPT Eğitimi tamamlandı (`S0 → cpt_adapter`)
+
+- **Defter & donanım:** `notebooks/04_final_step4_cpt_training.ipynb`, Google Colab Tesla T4 GPU (`fp16=True`,
+  `bf16=False`, `gradient_checkpointing=True`), tek oturumda kesintisiz **256,79 dakika (~4 saat 17 dk)**,
+  `resumed_from_checkpoint: null`.
+- **Ortam düzeltmesi:** Colab'da ön yüklü gelen `torchao 0.10.0` sürümü `peft==0.21.2` ile çakıştı; Hücre 1'e
+  `!pip uninstall -y -q torchao` eklenerek kalıcı biçimde çözüldü (tüm sonraki PEFT/merge/SFT defterlerine de
+  baştan eklendi). Ayrıca `fp16=True` AMP GradScaler güvenliği için donmuş base ağırlıkları `fp16`, eğitilebilir
+  LoRA ağırlıkları `fp32` tutuldu.
+- **Model ve ayarlar (`Final Rehberi §8`, değişiklik yok):** `Qwen/Qwen3-1.7B-Base`, LoRA `r=32`, `lora_alpha=32`,
+  `target_modules="all-linear"` (**34.865.152** eğitilebilir parametre / 1.755.440.128 toplam = **%1,99**),
+  `max_length=1024`, `packing=True`, `packing_strategy="wrapped"`, `batch=4`, `grad_accum=4` (`eff_bs=16`),
+  `epoch=1`, `lr=1e-4`, `cosine`, `warmup_steps=0.03`, `eval/save_steps=200`, `save_total_limit=2`, `seed=42`.
+- **Veri:** `13.549.782` token (`12.193.842` astronomi + `1.355.940` genel İngilizce Wikipedia = `%10,01` replay) →
+  **13.252** paketli eğitim bloğu (`263` doğrulama bloğu), toplam **829 adım**.
+- **Loss eğrisi (`bitirme/models/cpt_loss_curve.png`, tüm değerler sonlu, 0 NaN):**
+  - Eğitim loss'u: `2,1804` → **`2,1376`**
+  - Doğrulama loss / PPL eğrisi: adım 200 `2,1888` (`8,9242`) → adım 400 `2,1814` (`8,8590`) → adım 600 `2,1774`
+    (`8,8236`) → adım 800 `2,1766` (`8,8165`) → final adım 829 **`2,1766`** (`eval_ppl = 8,8166`).
+  - **Değerlendirme (`Final Rehberi §9`):** Eğri **Şekil 2 (sağlıklı eğitim)** profiline birebir uyuyor;
+    monoton düşüş ve kosinüs sonunda kararlı düzleşme görülüyor, ezberleme veya patlama yok.
+- **Çıktılar (`bitirme/models/`):** `cpt_adapter/`, `cpt_loss_curve.png`, `cpt_train_summary.json` (**5/5 `[OK]`**).
+  Karar: Adım 5'te `S0` ile birleştirilip `Domain Base v1.0` (`S2`) olarak ölçülecek.
+
+## 02.12.2026 — Final Dönemi Adım 5: `Domain Base v1.0` (`S2`) Merge ve `S0` vs `S2` Ölçümü tamamlandı
+
+- **Ortam & defter:** `notebooks/05_final_step5_domain_base_eval.ipynb` (Colab Pro geçici GPU beklemesi nedeniyle
+  Kaggle T4 GPU üzerinde birebir aynı `Final Rehberi §3` paket sürümleri ve Adım 2 ölçüm cetveliyle çalıştırıldı;
+  `sonuclar.json` ve `s0_vs_s2_completions.json` Drive `bitirme/eval/` klasörüne aktarıldı).
+- **Merge edilmiş `Domain Base v1.0` (`S2`) deposu:** Private Hugging Face repo
+  `edag07/astrotutor-domain-base-v1.0` (`3,20 GB` safetensors + tokenizer; `adapter_config.json` yok, bağımsız model).
+- **`S0` vs `S2` karşılaştırma sonuçları (`bitirme/eval/sonuclar.json`, 7/7 bitiş ölçütü `[OK]`):**
+  - **Alan Perplexity** (`test.jsonl` ilk 300 doküman): `9,3041` → **`8,7685`** (**`-0,5356` / `-%5,76` iyileşme**).
+  - **Genel Perplexity** (`genel_test.jsonl` 300 makale): `10,4401` → **`10,1922`** (**`-0,2479` / `-%2,37` iyileşme** —
+    genel İngilizcede bozulma yok!).
+  - **MMLU (57 ders, 5-shot, ağırlıklı):** `%62,65` → **`%63,02`** (**`+0,37` puan**; makro 57 ders: `%65,12` →
+    **`%65,37`**; 4 grubun tamamında gerileme sıfır: STEM `%61,72 → %61,81`, Humanities `%53,62 → %54,18`,
+    Social Sciences `%72,57 → %73,29`, Other `%67,46 → %67,46`).
+  - **MMLU Astronomy (152 soru):** `%72,37` → **`%73,68`** (**`+1,31` puan** artış).
+- **Karar:** `%10` Wikipedia replay stratejisi catastrophic forgetting'i tamamen önlerken alan perplexity'sini belirgin
+  biçimde düşürdü ve MMLU'yu dahi artırdı. `edag07/astrotutor-domain-base-v1.0` kesin **Domain Base v1.0 (`S2`)**
+  olarak onaylandı; Adım 6 SFT eğitimi doğrudan bu model üzerinden başlayacak.
+
+## 02.12.2026 — Final Dönemi Adım 6 (Deneme 1): SFT Loss sağlıklı, ancak `<|im_end|>` durma hatası yakalandı
+
+- **Defter & donanım:** `notebooks/06_final_step6_sft_training.ipynb` (v1), Kaggle Tesla T4 (tek GPU, `fp16`),
+  **42,97 dk**, `378` adım (`2` epoch, `3.011` train / `175` val), `17.432.576` eğitilebilir parametre (`%1,00`).
+- **Loss eğrisi (sağlıklı):** `train_loss` `1,9211 → 1,4802`; `eval_loss` `1,6436` (adım 50) → `1,6062` (100) →
+  `1,5891` (150) → `1,5829` (200) → `1,5804` (250) → `1,5799` (300) → `1,5786` (350) → **`1,5785`** (en iyi
+  checkpoint: adım `378`, ezberleme yok, `0` NaN).
+- **Hücre 6 canlı duman testinde yakalanan kritik hata (`live_smoke_stopped_by_im_end: false`):**
+  Model parsec sorusuna doğru ve özlü bir cevap üretti (`"...beyond our solar system."`), ancak tam `<|im_end|>`
+  (`151645`) üretmesi gereken noktada duramayıp çöp token (`格網站` + `<lemma>...`) üreterek `200` token sınırına kadar
+  devam etti.
+- **Kök neden:** `S2` (`Qwen3-1.7B-Base` + CPT) bir base modeldir (`tie_word_embeddings=True`) ve sohbet kontrol
+  token'ları (`<|im_start|>=151644`, `<|im_end|>=151645`, `<think>=151667`, `</think>=151668`) ön eğitimde
+  eğitilmemiştir. Yalnız `target_modules="all-linear"` LoRA ile `embed_tokens`/`lm_head` tamamen donmuş kaldığından
+  `lm_head[151645]` satırı güncellenemedi.
+- **Tek değişkenli çözüm (`Final Rehberi §16` — diğer tüm SFT ayarları sabit):** Tüm `311M` parametrelik `lm_head`
+  matrisini açmak T4 15 GB belleğini aşacağından (`~10 GB` ek VRAM) ve bağlı ağırlıkları bozabileceğinden,
+  `peft==0.21.2`'nin **`trainable_token_indices=[151644, 151645, 151667, 151668]`** + **`ensure_weight_tying=True`**
+  özelliği eklendi (yalnızca `+8.192` parametre / `< 1 MB` VRAM, bağlı ağırlıklar korunur ve `merge_and_unload`
+  güvenlidir). Hücre 4 duman testine ayrıca gerçek `SFTTrainer` batch `labels` içinde `151645` doğrulaması ve
+  `merge_and_unload()` sonrası `embed_tokens[151645]` + `lm_head[151645]` güncelleme kanıtı eklendi. Deneme 2
+  başlatılacak.
+
+## 03.12.2026 — Final Dönemi Adım 6 (Deneme 2 — v2.1): SFT tamamlandı (`S2 → sft_adapter`, `<|im_end|>` çözüldü)
+
+- **Defter & donanım:** `notebooks/06_final_step6_sft_training.ipynb` (v2.1), Kaggle Tesla T4 (tek GPU, `fp16`),
+  **40,40 dk**, `378` adım (`2` epoch, `batch=2`, `grad_accum=8`, `eff_bs=16`), `17.440.768` eğitilebilir parametre
+  (`%1,0035` = `17.432.576` LoRA + `8.192` [4 sohbet kontrol token'ı]).
+- **Kök neden doğrulaması ve TRL `1.17.1` düzeltmesi:**
+  - `S2` embedding teşhisi hipotezi kanıtladı: `norm(<|endoftext|>[151643]) = 1,8832`, `norm(' the'[279]) = 1,1550`,
+    **`norm(<|im_end|>[151645]) = 0,3748`** (5 kat küçük, eğitilmemiş!).
+  - `trl==1.17.1`'in `add_fused_lm_head` / `_fused_forward` yolu `PEFT TrainableTokensWrapper` üzerinde `.bias`
+    arayıp `AttributeError` verdi ve `compute_loss` `outputs.log_probs` bekledi; `NoFusedSFTTrainer`
+    (`transformers.Trainer.compute_loss` + `add_fused_lm_head` devre dışı) ile çözüldü.
+  - Hücre 4 60 sn kanıt testi **4/4 geçti:** `embed_tokens[151645]` değişim normu `= 0,013247`, `lm_head[151645]`
+    değişim normu `= 0,013247`, bağlı fark `= 0,000000`, tepe VRAM **`6,45 GB / 15,0 GB`**.
+- **Loss eğrisi (Deneme 1'e göre belirgin iyileşme, ezberleme yok, `0` NaN):**
+  - `train_loss`: `1,9160 → 1,4281`
+  - `eval_loss`: adım 50 `1,5857` → 100 `1,5529` → 150 `1,5362` → 200 `1,5308` → 250 `1,5287` → 300 `1,5282` →
+    350 `1,5270` → **adım 378 `1,5270`** (en iyi checkpoint; Deneme 1 `1,5785` → **`1,5270`, `-0,0515`** iyileşme!).
+- **5 soruluk canlı `<|im_end|>` durma testi (`4/5` temiz durma):**
+  - 4/4 astronomi sorusu (`definition` 78 tok, `math` 127 tok [Kepler 8 yıl doğru], `comparison` 48 tok, `short_qa`
+    83 tok) sıfır çöp token ile **`<|im_end|>`'de bıçak gibi durdu** (`stopped_by_im_end: true`).
+  - 1 alan dışı soru (`refusal` — börek tarifi) durma hatası değil içerik davranışı gösterdi: reddetmek yerine uzun
+    tarif yazıp malzeme listesinde tekrara girerek 300 token sınırına ulaştı (eğitim setinde `out_of_scope_refusal`
+    oranının `%4` olmasıyla tutarlı; Adım 7–8'de tüm 18 refusal sorusu objektif ölçülüp hata analizinde raporlanacak).
+- **Yedek & karar:** En iyi v2.1 `sft_adapter/` (`66,58 MB`), `sft_loss_curve.png` ve `sft_train_summary.json`
+  private HF deposuna (`edag07/astrotutor-sft-adapter-v1.0`) yüklendi. Kesin SFT adapter olarak onaylandı; Adım 7'ye
+  (`Domain Assistant v1.0 [S3]` Merge + 200 Eval Cevap + `S3` MMLU) geçilecek.
+
+## 03.12.2026 — Final Dönemi Adım 7: `Domain Assistant v1.0` (`S3`) Merge, 200 Eval Cevap ve `S3` MMLU tamamlandı
+
+- **Defter & donanım:** `notebooks/07_final_step7_domain_assistant_eval.ipynb`, Kaggle Tesla T4 (tek GPU, `fp16`),
+  **4/4 bitiş ölçütü `[OK]`**.
+- **Merge edilmiş final model (`S3`):** Private Hugging Face repo `edag07/astrotutor-domain-assistant-v1.0`
+  (`3,20 GB` safetensors + doğrulanmış `chat_template` ve `eos_token_id=151645` [`<|im_end|>`]); `cevaplar_S3.jsonl`
+  ve `sonuclar_S3.json` aynı deponun `eval_artifacts/` klasörüne yedeklendi.
+- **200 Değerlendirme Sorusuna Cevap Üretimi (`cevaplar_S3.jsonl`, Adım 2 `S1` ile %100 aynı ayarlar):**
+  - `200/200` soru eksiksiz, `0` boş cevap, `0` `<think>` sızıntısı.
+  - **`<|im_end|>` ile temiz duran:** **`183/200` (`%91,5`)**, `512` token sınırına takılan yalnız `17/200`
+    *(karşılaştırma: `S1`'de `118/200` = `%59,0` temiz durma, `82` sınır)*; medyan cevap uzunluğu **`130` token**.
+- **`S3` Tam 57-Ders İngilizce MMLU (`5-shot`, `batch_size=4`, `S0`/`S1`/`S2` ile birebir aynı cetvel):**
+  - **`S3_mmlu` (ağırlıklı):** **`%62,89`** (`S1` `%60,30`'dan **`+2,59` puan** yüksek; `S0` `%62,65`'ten bile
+    `+0,24` yüksek — hem CPT hem SFT sonrasında sıfır catastrophic forgetting!).
+  - **`S3_mmlu_macro` (57 ders):** **`%65,23`** (`S1` `%62,42`'den `+2,81` yüksek).
+  - **`S3_mmlu_astronomy` (152 soru):** **`%74,34`** — 4 sistem arasında **en yüksek skor** (`S1` `%70,39` →
+    `S0` `%72,37` → `S2` `%73,68` → **`S3` `%74,34`**, `S1`'e göre **`+3,95` puan**!).
+  - Alt gruplar: STEM `%61,43`, Humanities `%54,60`, Social Sciences `%73,35`, Other `%66,56`.
+- **Sunum grafiği notu (unutulmayacak):** Final rapor/sunum grafikleri üretilirken eğitilmemiş `S2`'nin 175
+  doğrulama örneğindeki `step=0` SFT validation loss'u (`assistant_only_loss`) ayrıca ölçülüp SFT eğrisinin
+  başlangıç noktası olarak eklenecek.
+- **Sıradaki adım:** Adım 8 — `S1` ve `S3`'ün 200'er cevabının (400 satır) kör puanlama tablosu (`eval/puanlama.csv`
+  + gizli `eval/anahtar.csv`) ile değerlendirilmesi (`Final Rehberi §13`).
+
+## 03.12.2026 — Final Dönemi Adım 8: 400 Satırlık Tam Kör Puanlama tamamlandı (`eval/puanlama_dolu.csv`)
+
+- **Kör tablo üretimi (`scripts/18_prepare_scoring.py`, `seed=42`):** `S1` ve `S3`'ün 200'er cevabı sistem adı gizlenerek
+  `C0001..C0400` kodlarıyla karıştırıldı (`eval/puanlama.csv`: `364` ana görev + `36` `out_of_scope_refusal`); eşleşme
+  anahtarı (`eval/anahtar.csv`) puanlama bitene kadar hiç açılmadı.
+- **Seçenek B (Tam Kör Ön Puanlama + Eda Kalibrasyon ve Nihai Onayı):**
+  - İlk 20 satır (`C0001..C0020`) rubrik kalibrasyonu için Eda Gögebakan'a sunuldu ve onaylandı.
+  - Kalan 380 satır (`C0021..C0400`) 10 blokta (38'er satır) tam kör puanlandı; ardından çapraz blok tutarlılık denetimi
+    yapılarak 9 satırda (`C0027, C0155, C0159, C0295` JSON istemeyen MCQ kapsam uyumu; `C0327, C0339, C0340, C0344, C0346`
+    Blok 9 uydurma eşiği uyumu) rubrik tek standarda çekildi.
+  - **`eval/puanlama_dolu.csv`** (`400/400` satır, `0` şema hatası, `puanlayan = "Gemini (tam kör ön puanlama)"`)
+    Eda Gögebakan tarafından incelenip onaylandı.
+
+## 03.12.2026 — Final Dönemi Adım 9: Anahtar Açıldı, İstatistiksel Karşılaştırma ve Hata Analizi tamamlandı
+
+- **Script ve çıktılar:** `scripts/19_analyze_results.py`, `eval/sonuclar.json`, `reports/final_results.json`,
+  `reports/final_results.md`, `reports/s3_error_cases.json`, `reports/error_analysis.md`.
+- **Kör değerlendirme ana bulguları (`S1` vs `S3`, 1.000 tekrarlı eşli bootstrap %95 GA, `seed=42`):**
+  - **182 ana astronomi sorusu (`out_of_scope_refusal` hariç, `Final Rehberi §14`):**
+    - Doğruluk: `S1 = 3,02` → **`S3 = 3,19`** (`Δ = +0,165`, `%95 GA [-0,017, +0,324]`, `p = 0,078`).
+    - Kapsam: `S1 = 3,20` → **`S3 = 3,24`** (`Δ = +0,033`, `%95 GA [-0,121, +0,176]`; `S3` 3,5× daha özlü: medyan `130` vs `454,5` tok).
+    - Uydurma: `S1 = %54,95` → **`S3 = %47,25`** (`Δ = -7,69 pp`, `%95 GA [-15,93, +0,00]`, `p = 0,072`).
+  - **Tüm 200 soru (istatistiksel olarak anlamlı kazanımlar):**
+    - Doğruluk: `S1 = 2,96` → **`S3 = 3,25`** (**`Δ = +0,295`**, `%95 GA [+0,110, +0,475]`, **`p < 0,001`**).
+    - Uydurma: `S1 = %56,50` → **`S3 = %45,00`** (**`Δ = -11,50 pp`**, `%95 GA [-19,50, -3,99]`, **`p = 0,002`**).
+  - **Bilgi yetersizliği / alan dışı ret (`18` soru):** Doğru ret `S1 = 8/18 (%44,4)` → **`S3 = 14/18 (%77,8)`**
+    (**`Δ = +33,3 pp`**, `%95 GA [+5,6, +61,1]`, **anlamlı**; canlı/kişisel veride `S3` **`4/4 = %100`**).
+  - **Elle yazılmış gerçek kullanıcı soruları (`elle_yazildi`, genelleme kanıtı):** 56 ana soruda `S1 = 3,41` →
+    **`S3 = 3,79`** (**`+0,375`**, `%95 GA [+0,143, +0,625]`, **`p = 0,004`**); 68 tüm soruda `3,22 → 3,88`
+    (**`+0,662`**, **`p < 0,001`**) ve uydurma `%52,9 → %32,4` (**`-20,6 pp`**, **`p < 0,001`**).
+  - **Görev kırılımı:** `S3`, 10 görev türünün 6'sında önde (`out_of_scope_refusal +1,61`, `comparison +0,74`,
+    `cause_effect +0,47`, `mcq_generation +0,38` [**`26/26 = %100` geçerli JSON**, `S1` `8/26`],
+    `definition_explanation +0,33`, `step_by_step_problem_solving +0,29` [**`%0,0` uydurma**, `4,47/5`]).
+- **Derin Hata Analizi (`reports/error_analysis.md`, `S3 dogruluk ≤ 2` olan tüm `72/72` cevap):**
+  - 5 kök neden kategorisi: (1) Genel astronomi kavram/fizik/sınıflandırma hatası `24/72` (`%33,3`), (2) Niş arXiv/eROSITA
+    makale halüsinasyonu — kapalı kitap/RAG gerektiren `21/72` (`%29,2`; **`20/21`'inde `S1` de `≤2`**), (3) Tekrar
+    döngüsü ve 512-token kesilmesi `18/72` (`%25,0`; **17/18'i ham çok-paragraflı StackExchange `question_answering`** +
+    greedy decoding `repetition_penalty=1.0`), (4) Alan dışı ret / yanlış öncül kusuru `5/72` (`%6,9`), (5) MCQ anahtar
+    veya tek matematik adımı hatası `4/72` (`%5,6`).
+  - `S3`'ün başarısız olduğu 72 sorunun 59'unda (`%81,9`) `S1` de `≤2` almıştır; gerçek gerileme (`S1 ≥ 4` iken `S3 ≤ 2`)
+    yalnız 6/200 (`%3,0`) sorudur (ters yönde `S3 ≥ 4` iken `S1 ≤ 2`: 16/200).
+- **Sıradaki adım:** Final teslimat paketi (`Final Rehberi §16, §19, §20`) — `S2 step=0` SFT doğrulama loss ölçümü +
+  sunum grafikleri, `EVAL_CARD.md`, 2 Hugging Face Model Card (`Domain Base v1.0` & `Domain Assistant v1.0`),
+  `requirements.txt`, güncel `README.md` ve canlı sunum demo defteri (`08_final_demo_astrotutor.ipynb`). GitHub gönderimi
+  tüm teslimatlar tamamlanıp Eda onayladıktan sonra yapılacaktır.
+
+## 11.12.2026 — `S2 step=0` SFT Başlangıç Loss Ölçümü ve Sunum Grafikleri (`reports/figures/`)
+
+- **Defter & donanım:** `notebooks/08_step0_sft_loss_eval.ipynb`, Kaggle Tesla T4 (`fp16`, `56,2 sn`), Adım 6 v2.1 ile
+  birebir aynı `QWEN3_SFT_CHAT_TEMPLATE`, `eos_token=<|im_end|>`, `assistant_only_loss=True`, `max_length=1024`,
+  `NoFusedSFTTrainer.evaluate()` ve `175` doğrulama örneği (`28.061` aktif asistan token'ı).
+- **Ölçülen gerçek değerler (`edag07/astrotutor-domain-base-v1.0`, `step=0`):**
+  - **`s2_step0_sft_eval_loss`:** **`1,9350`** (`eval_ppl = 6,9239`; token ort. CE çapraz doğrulama: `1,9109`).
+  - **SFT toplam düşüş (`step=0 → 378`):** `1,9350 → 1,5857` (adım 50, **`-0,3493`** = toplam düşüşün **`%85,6`**'sı ilk
+    50 adımda gerçekleşti!) → **`1,5270`** (adım 378, toplam düşüş **`-0,4080`**).
+  - **`<|im_end|>` kök nedeninin nicel kanıtı:** SFT öncesi `S2`'nin 175 `<|im_end|>` bitiş token'ındaki ortalama NLL'si
+    **`22,2791`** (`P(<|im_end|>) ≈ 2,1 × 10⁻¹⁰`!) olarak ölçüldü. Bu ölçüm, Deneme 1'de donuk `lm_head` ile modelin neden
+    duramadığını ve Deneme 2'deki `trainable_token_indices` düzeltmesinin neden zorunlu olduğunu matematiksel olarak kanıtlar.
+- **300-DPI Sunum ve Rapor Grafikleri (`scripts/20_generate_figures.py` → `reports/figures/`):**
+  `cpt_loss_curve.png`, `sft_loss_curve.png` (`step=0 = 1,9350` dahil), `system_comparison_mmlu_ppl.png`,
+  `blind_eval_s1_vs_s3.png`, `task_breakdown_s1_vs_s3.png` ve `s3_error_analysis.png` üretilip görsel olarak doğrulandı.
+
+## 11.12.2026 — Final Teslimat Belgeleri ve HF `astrotutor-sdu` Organizasyonu Transferi
+
+- **Private HF Organizasyonu (`astrotutor-sdu`):** Kişisel HF depolarında dış kullanıcıya `Read` erişimi tanımlanamadığı
+  için danışman (`Asim Sinan Yüksel`) erişimi amacıyla ücretsiz `astrotutor-sdu` organizasyonu oluşturuldu ve iki final
+  merge edilmiş model private olarak taşındı:
+  - `https://huggingface.co/astrotutor-sdu/astrotutor-domain-base-v1.0` (`S2`, 3,20 GB, private)
+  - `https://huggingface.co/astrotutor-sdu/astrotutor-domain-assistant-v1.0` (`S3`, 3,20 GB, private)
+- **Final belgeleri ve canlı sunum defteri:** `EVAL_CARD.md`, 2 adet 8 bölümlü HF Model Card (`reports/model_cards/`),
+  güncel `requirements.txt` (Final sabit sürümleri), güncel kök `README.md` ve canlı sunum demo defteri
+  (`notebooks/09_final_demo_astrotutor.ipynb`, tek-tık HF Model Card yükleyici dahil) hazırlandı ve `astrotutor-sdu`
+  bağlantılarıyla hizalandı; güvenlik taramasında `0` sır/token sızıntısı ve `0` büyük dosya doğrulandı.

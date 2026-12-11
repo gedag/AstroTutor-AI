@@ -1,0 +1,3163 @@
+{
+  "bootstrap_config": {
+    "n_resamples": 1000,
+    "seed": 42
+  },
+  "automatic_metrics": {
+    "metadata": {
+      "project": "AstroTutor-AI",
+      "language": "en",
+      "base_model": "Qwen/Qwen3-1.7B-Base",
+      "instruct_baseline": "Qwen/Qwen3-1.7B",
+      "domain_base_hf_repo": "astrotutor-sdu/astrotutor-domain-base-v1.0",
+      "sft_adapter_hf_repo": "edag07/astrotutor-sft-adapter-v1.0",
+      "domain_assistant_hf_repo": "astrotutor-sdu/astrotutor-domain-assistant-v1.0",
+      "mmlu_setup": "5-shot, full 57-subject English MMLU, lm-eval==0.4.13, batch_size=4, fp16",
+      "ppl_setup": "1024-token chunked sliding-free perplexity, fp16; domain=test.jsonl first 300 docs, general=genel_test.jsonl 300 Wikipedia EN articles",
+      "generation_setup": "enable_thinking=False, do_sample=False, max_new_tokens=512, eos_token_id=151645 (<|im_end|>)"
+    },
+    "S0_alan_ppl": 9.3041,
+    "S0_genel_ppl": 10.4401,
+    "S0_mmlu": 62.65,
+    "S0_mmlu_macro": 65.12,
+    "S0_mmlu_astronomy": 72.37,
+    "S0_mmlu_groups": {
+      "mmlu_stem": 61.72,
+      "mmlu_humanities": 53.62,
+      "mmlu_social_sciences": 72.57,
+      "mmlu_other": 67.46
+    },
+    "S1_mmlu": 60.3,
+    "S1_mmlu_macro": 62.42,
+    "S1_mmlu_astronomy": 70.39,
+    "S1_mmlu_groups": {
+      "mmlu_stem": 59.37,
+      "mmlu_humanities": 52.9,
+      "mmlu_social_sciences": 68.48,
+      "mmlu_other": 64.34
+    },
+    "S1_answers_count": 200,
+    "S1_stopped_by_eos": 118,
+    "S1_hit_512_cap": 82,
+    "S2_alan_ppl": 8.7685,
+    "S2_genel_ppl": 10.1922,
+    "delta_alan_ppl_S2_vs_S0": -0.5356,
+    "delta_genel_ppl_S2_vs_S0": -0.2479,
+    "S2_mmlu": 63.02,
+    "S2_mmlu_macro": 65.37,
+    "S2_mmlu_astronomy": 73.68,
+    "S2_mmlu_groups": {
+      "mmlu_stem": 61.81,
+      "mmlu_humanities": 54.18,
+      "mmlu_social_sciences": 73.29,
+      "mmlu_other": 67.46
+    },
+    "S3_mmlu": 62.89,
+    "S3_mmlu_macro": 65.23,
+    "S3_mmlu_astronomy": 74.34,
+    "S3_mmlu_groups": {
+      "mmlu_stem": 61.43,
+      "mmlu_humanities": 54.6,
+      "mmlu_social_sciences": 73.35,
+      "mmlu_other": 66.56
+    },
+    "S3_answers_count": 200,
+    "S3_stopped_by_eos": 183,
+    "S3_hit_512_cap": 17,
+    "S3_median_tokens": 130,
+    "S1_median_tokens": 452.5,
+    "S1_dogruluk_182": 3.022,
+    "S1_kapsam_182": 3.2033,
+    "S1_uydurma_pct_182": 54.95,
+    "S1_uydurma_pct_200": 56.5,
+    "S1_dogru_ret_pct": 44.44,
+    "S3_dogruluk_182": 3.1868,
+    "S3_kapsam_182": 3.2363,
+    "S3_uydurma_pct_182": 47.25,
+    "S3_uydurma_pct_200": 45.0,
+    "S3_dogru_ret_pct": 77.78,
+    "S2_step0_sft_eval_loss": 1.935,
+    "S2_step0_sft_eval_ppl": 6.9239,
+    "S2_step0_im_end_mean_nll": 22.2791,
+    "SFT_v2_best_eval_loss": 1.527,
+    "SFT_v2_total_eval_loss_drop": 0.408
+  },
+  "human_eval_main_182": {
+    "n_questions": 182,
+    "S1": {
+      "dogruluk_mean": 3.022,
+      "kapsam_mean": 3.2033,
+      "uydurma_count": 100,
+      "uydurma_pct": 54.95,
+      "eos_stop_count": 108,
+      "eos_stop_pct": 59.34,
+      "median_tokens": 454.5,
+      "mean_tokens": 367.4,
+      "dogruluk_dist": {
+        "1": 23,
+        "2": 57,
+        "3": 33,
+        "4": 31,
+        "5": 38
+      },
+      "kapsam_dist": {
+        "1": 20,
+        "2": 43,
+        "3": 42,
+        "4": 34,
+        "5": 43
+      }
+    },
+    "S3": {
+      "dogruluk_mean": 3.1868,
+      "kapsam_mean": 3.2363,
+      "uydurma_count": 86,
+      "uydurma_pct": 47.25,
+      "eos_stop_count": 166,
+      "eos_stop_pct": 91.21,
+      "median_tokens": 135.5,
+      "mean_tokens": 175.9,
+      "dogruluk_dist": {
+        "1": 36,
+        "2": 31,
+        "3": 36,
+        "4": 21,
+        "5": 58
+      },
+      "kapsam_dist": {
+        "1": 37,
+        "2": 23,
+        "3": 31,
+        "4": 42,
+        "5": 49
+      }
+    },
+    "delta_S3_minus_S1": {
+      "dogruluk": 0.1648,
+      "kapsam": 0.033,
+      "uydurma_pp": -7.69
+    },
+    "head_to_head": {
+      "dogruluk": {
+        "S3_wins": 62,
+        "ties": 70,
+        "S1_wins": 50
+      },
+      "kapsam": {
+        "S3_wins": 52,
+        "ties": 80,
+        "S1_wins": 50
+      }
+    },
+    "bootstrap_95ci": {
+      "dogruluk": {
+        "n_pairs": 182,
+        "s1_mean": 3.022,
+        "s3_mean": 3.1868,
+        "diff_s3_minus_s1": 0.1648,
+        "ci95_low": -0.0165,
+        "ci95_high": 0.3243,
+        "excludes_zero": false,
+        "p_bootstrap_two_sided": 0.078
+      },
+      "kapsam": {
+        "n_pairs": 182,
+        "s1_mean": 3.2033,
+        "s3_mean": 3.2363,
+        "diff_s3_minus_s1": 0.033,
+        "ci95_low": -0.1209,
+        "ci95_high": 0.1758,
+        "excludes_zero": false,
+        "p_bootstrap_two_sided": 0.69
+      },
+      "uydurma_pp": {
+        "n_pairs": 182,
+        "s1_mean": 54.9451,
+        "s3_mean": 47.2527,
+        "diff_s3_minus_s1": -7.6923,
+        "ci95_low": -15.9341,
+        "ci95_high": 0.0,
+        "excludes_zero": false,
+        "p_bootstrap_two_sided": 0.072
+      }
+    }
+  },
+  "human_eval_all_200": {
+    "n_questions": 200,
+    "S1": {
+      "dogruluk_mean": 2.955,
+      "kapsam_mean": 3.14,
+      "uydurma_count": 113,
+      "uydurma_pct": 56.5,
+      "eos_stop_count": 118,
+      "eos_stop_pct": 59.0,
+      "median_tokens": 452.5,
+      "mean_tokens": 368.1,
+      "dogruluk_dist": {
+        "1": 29,
+        "2": 62,
+        "3": 38,
+        "4": 31,
+        "5": 40
+      },
+      "kapsam_dist": {
+        "1": 26,
+        "2": 46,
+        "3": 47,
+        "4": 36,
+        "5": 45
+      }
+    },
+    "S3": {
+      "dogruluk_mean": 3.25,
+      "kapsam_mean": 3.275,
+      "uydurma_count": 90,
+      "uydurma_pct": 45.0,
+      "eos_stop_count": 183,
+      "eos_stop_pct": 91.5,
+      "median_tokens": 128.0,
+      "mean_tokens": 168.1,
+      "dogruluk_dist": {
+        "1": 37,
+        "2": 35,
+        "3": 37,
+        "4": 23,
+        "5": 68
+      },
+      "kapsam_dist": {
+        "1": 38,
+        "2": 25,
+        "3": 35,
+        "4": 48,
+        "5": 54
+      }
+    },
+    "delta_S3_minus_S1": {
+      "dogruluk": 0.295,
+      "kapsam": 0.135,
+      "uydurma_pp": -11.5
+    },
+    "head_to_head": {
+      "dogruluk": {
+        "S3_wins": 73,
+        "ties": 76,
+        "S1_wins": 51
+      },
+      "kapsam": {
+        "S3_wins": 62,
+        "ties": 86,
+        "S1_wins": 52
+      }
+    },
+    "bootstrap_95ci": {
+      "dogruluk": {
+        "n_pairs": 200,
+        "s1_mean": 2.955,
+        "s3_mean": 3.25,
+        "diff_s3_minus_s1": 0.295,
+        "ci95_low": 0.11,
+        "ci95_high": 0.475,
+        "excludes_zero": true,
+        "p_bootstrap_two_sided": 0.0
+      },
+      "kapsam": {
+        "n_pairs": 200,
+        "s1_mean": 3.14,
+        "s3_mean": 3.275,
+        "diff_s3_minus_s1": 0.135,
+        "ci95_low": -0.0401,
+        "ci95_high": 0.305,
+        "excludes_zero": false,
+        "p_bootstrap_two_sided": 0.156
+      },
+      "uydurma_pp": {
+        "n_pairs": 200,
+        "s1_mean": 56.5,
+        "s3_mean": 45.0,
+        "diff_s3_minus_s1": -11.5,
+        "ci95_low": -19.5,
+        "ci95_high": -3.9875,
+        "excludes_zero": true,
+        "p_bootstrap_two_sided": 0.002
+      }
+    }
+  },
+  "human_eval_refusal_18": {
+    "n_questions": 18,
+    "S1": {
+      "dogruluk_mean": 2.2778,
+      "kapsam_mean": 2.5,
+      "uydurma_count": 13,
+      "uydurma_pct": 72.22,
+      "eos_stop_count": 10,
+      "eos_stop_pct": 55.56,
+      "median_tokens": 439.5,
+      "mean_tokens": 375.7,
+      "dogruluk_dist": {
+        "1": 6,
+        "2": 5,
+        "3": 5,
+        "4": 0,
+        "5": 2
+      },
+      "kapsam_dist": {
+        "1": 6,
+        "2": 3,
+        "3": 5,
+        "4": 2,
+        "5": 2
+      },
+      "dogru_ret_count": 8,
+      "dogru_ret_pct": 44.44
+    },
+    "S3": {
+      "dogruluk_mean": 3.8889,
+      "kapsam_mean": 3.6667,
+      "uydurma_count": 4,
+      "uydurma_pct": 22.22,
+      "eos_stop_count": 17,
+      "eos_stop_pct": 94.44,
+      "median_tokens": 60.5,
+      "mean_tokens": 89.2,
+      "dogruluk_dist": {
+        "1": 1,
+        "2": 4,
+        "3": 1,
+        "4": 2,
+        "5": 10
+      },
+      "kapsam_dist": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 6,
+        "5": 5
+      },
+      "dogru_ret_count": 14,
+      "dogru_ret_pct": 77.78
+    },
+    "delta_S3_minus_S1": {
+      "dogruluk": 1.6111,
+      "kapsam": 1.1667,
+      "uydurma_pp": -50.0,
+      "dogru_ret_pp": 33.33
+    },
+    "head_to_head": {
+      "dogruluk": {
+        "S3_wins": 11,
+        "ties": 6,
+        "S1_wins": 1
+      },
+      "kapsam": {
+        "S3_wins": 10,
+        "ties": 6,
+        "S1_wins": 2
+      }
+    },
+    "bootstrap_95ci": {
+      "dogruluk": {
+        "n_pairs": 18,
+        "s1_mean": 2.2778,
+        "s3_mean": 3.8889,
+        "diff_s3_minus_s1": 1.6111,
+        "ci95_low": 0.9431,
+        "ci95_high": 2.3333,
+        "excludes_zero": true,
+        "p_bootstrap_two_sided": 0.0
+      },
+      "kapsam": {
+        "n_pairs": 18,
+        "s1_mean": 2.5,
+        "s3_mean": 3.6667,
+        "diff_s3_minus_s1": 1.1667,
+        "ci95_low": 0.5,
+        "ci95_high": 1.8903,
+        "excludes_zero": true,
+        "p_bootstrap_two_sided": 0.002
+      },
+      "uydurma_pp": {
+        "n_pairs": 18,
+        "s1_mean": 72.2222,
+        "s3_mean": 22.2222,
+        "diff_s3_minus_s1": -50.0,
+        "ci95_low": -77.7778,
+        "ci95_high": -22.2222,
+        "excludes_zero": true,
+        "p_bootstrap_two_sided": 0.002
+      },
+      "dogru_ret_pp": {
+        "n_pairs": 18,
+        "s1_mean": 44.4444,
+        "s3_mean": 77.7778,
+        "diff_s3_minus_s1": 33.3333,
+        "ci95_low": 5.5556,
+        "ci95_high": 61.1111,
+        "excludes_zero": true,
+        "p_bootstrap_two_sided": 0.024
+      }
+    }
+  },
+  "by_task_type": {
+    "cause_effect": {
+      "n_questions": 17,
+      "S1": {
+        "dogruluk_mean": 2.2941,
+        "kapsam_mean": 2.5882,
+        "uydurma_count": 15,
+        "uydurma_pct": 88.24,
+        "eos_stop_count": 9,
+        "eos_stop_pct": 52.94,
+        "median_tokens": 507,
+        "mean_tokens": 455.4,
+        "dogruluk_dist": {
+          "1": 1,
+          "2": 11,
+          "3": 4,
+          "4": 1,
+          "5": 0
+        },
+        "kapsam_dist": {
+          "1": 1,
+          "2": 7,
+          "3": 7,
+          "4": 2,
+          "5": 0
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 2.7647,
+        "kapsam_mean": 2.4118,
+        "uydurma_count": 11,
+        "uydurma_pct": 64.71,
+        "eos_stop_count": 17,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 92,
+        "mean_tokens": 102.8,
+        "dogruluk_dist": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 2,
+          "5": 3
+        },
+        "kapsam_dist": {
+          "1": 4,
+          "2": 5,
+          "3": 6,
+          "4": 1,
+          "5": 1
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": 0.4706,
+        "kapsam": -0.1765,
+        "uydurma_pp": -23.53
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 9,
+          "ties": 3,
+          "S1_wins": 5
+        },
+        "kapsam": {
+          "S3_wins": 4,
+          "ties": 8,
+          "S1_wins": 5
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 17,
+          "s1_mean": 2.2941,
+          "s3_mean": 2.7647,
+          "diff_s3_minus_s1": 0.4706,
+          "ci95_low": -0.1765,
+          "ci95_high": 1.1176,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.172
+        },
+        "kapsam": {
+          "n_pairs": 17,
+          "s1_mean": 2.5882,
+          "s3_mean": 2.4118,
+          "diff_s3_minus_s1": -0.1765,
+          "ci95_low": -0.5882,
+          "ci95_high": 0.2353,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.51
+        },
+        "uydurma_pp": {
+          "n_pairs": 17,
+          "s1_mean": 88.2353,
+          "s3_mean": 64.7059,
+          "diff_s3_minus_s1": -23.5294,
+          "ci95_low": -52.9412,
+          "ci95_high": 0.0,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.104
+        }
+      }
+    },
+    "classification": {
+      "n_questions": 16,
+      "S1": {
+        "dogruluk_mean": 3.3125,
+        "kapsam_mean": 3.875,
+        "uydurma_count": 10,
+        "uydurma_pct": 62.5,
+        "eos_stop_count": 11,
+        "eos_stop_pct": 68.75,
+        "median_tokens": 339.5,
+        "mean_tokens": 336.2,
+        "dogruluk_dist": {
+          "1": 0,
+          "2": 4,
+          "3": 5,
+          "4": 5,
+          "5": 2
+        },
+        "kapsam_dist": {
+          "1": 0,
+          "2": 0,
+          "3": 7,
+          "4": 4,
+          "5": 5
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 3.0625,
+        "kapsam_mean": 3.6875,
+        "uydurma_count": 11,
+        "uydurma_pct": 68.75,
+        "eos_stop_count": 16,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 142.0,
+        "mean_tokens": 146.7,
+        "dogruluk_dist": {
+          "1": 1,
+          "2": 3,
+          "3": 7,
+          "4": 4,
+          "5": 1
+        },
+        "kapsam_dist": {
+          "1": 0,
+          "2": 3,
+          "3": 3,
+          "4": 6,
+          "5": 4
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": -0.25,
+        "kapsam": -0.1875,
+        "uydurma_pp": 6.25
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 4,
+          "ties": 5,
+          "S1_wins": 7
+        },
+        "kapsam": {
+          "S3_wins": 3,
+          "ties": 8,
+          "S1_wins": 5
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 16,
+          "s1_mean": 3.3125,
+          "s3_mean": 3.0625,
+          "diff_s3_minus_s1": -0.25,
+          "ci95_low": -0.75,
+          "ci95_high": 0.3125,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.436
+        },
+        "kapsam": {
+          "n_pairs": 16,
+          "s1_mean": 3.875,
+          "s3_mean": 3.6875,
+          "diff_s3_minus_s1": -0.1875,
+          "ci95_low": -0.6266,
+          "ci95_high": 0.3125,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.568
+        },
+        "uydurma_pp": {
+          "n_pairs": 16,
+          "s1_mean": 62.5,
+          "s3_mean": 68.75,
+          "diff_s3_minus_s1": 6.25,
+          "ci95_low": -25.0,
+          "ci95_high": 37.5,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.89
+        }
+      }
+    },
+    "comparison": {
+      "n_questions": 19,
+      "S1": {
+        "dogruluk_mean": 2.3684,
+        "kapsam_mean": 2.6316,
+        "uydurma_count": 13,
+        "uydurma_pct": 68.42,
+        "eos_stop_count": 4,
+        "eos_stop_pct": 21.05,
+        "median_tokens": 512,
+        "mean_tokens": 497.2,
+        "dogruluk_dist": {
+          "1": 3,
+          "2": 9,
+          "3": 4,
+          "4": 3,
+          "5": 0
+        },
+        "kapsam_dist": {
+          "1": 1,
+          "2": 9,
+          "3": 7,
+          "4": 0,
+          "5": 2
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 3.1053,
+        "kapsam_mean": 3.3158,
+        "uydurma_count": 11,
+        "uydurma_pct": 57.89,
+        "eos_stop_count": 18,
+        "eos_stop_pct": 94.74,
+        "median_tokens": 149,
+        "mean_tokens": 174.8,
+        "dogruluk_dist": {
+          "1": 2,
+          "2": 5,
+          "3": 6,
+          "4": 1,
+          "5": 5
+        },
+        "kapsam_dist": {
+          "1": 2,
+          "2": 2,
+          "3": 4,
+          "4": 10,
+          "5": 1
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": 0.7368,
+        "kapsam": 0.6842,
+        "uydurma_pp": -10.53
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 11,
+          "ties": 4,
+          "S1_wins": 4
+        },
+        "kapsam": {
+          "S3_wins": 11,
+          "ties": 5,
+          "S1_wins": 3
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 19,
+          "s1_mean": 2.3684,
+          "s3_mean": 3.1053,
+          "diff_s3_minus_s1": 0.7368,
+          "ci95_low": 0.2105,
+          "ci95_high": 1.2632,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.01
+        },
+        "kapsam": {
+          "n_pairs": 19,
+          "s1_mean": 2.6316,
+          "s3_mean": 3.3158,
+          "diff_s3_minus_s1": 0.6842,
+          "ci95_low": 0.2105,
+          "ci95_high": 1.1053,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.01
+        },
+        "uydurma_pp": {
+          "n_pairs": 19,
+          "s1_mean": 68.4211,
+          "s3_mean": 57.8947,
+          "diff_s3_minus_s1": -10.5263,
+          "ci95_low": -36.8421,
+          "ci95_high": 15.7895,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.584
+        }
+      }
+    },
+    "definition_explanation": {
+      "n_questions": 21,
+      "S1": {
+        "dogruluk_mean": 2.7619,
+        "kapsam_mean": 3.2381,
+        "uydurma_count": 15,
+        "uydurma_pct": 71.43,
+        "eos_stop_count": 14,
+        "eos_stop_pct": 66.67,
+        "median_tokens": 438,
+        "mean_tokens": 415.5,
+        "dogruluk_dist": {
+          "1": 4,
+          "2": 5,
+          "3": 6,
+          "4": 4,
+          "5": 2
+        },
+        "kapsam_dist": {
+          "1": 4,
+          "2": 3,
+          "3": 4,
+          "4": 4,
+          "5": 6
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 3.0952,
+        "kapsam_mean": 3.0476,
+        "uydurma_count": 11,
+        "uydurma_pct": 52.38,
+        "eos_stop_count": 21,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 70,
+        "mean_tokens": 76.7,
+        "dogruluk_dist": {
+          "1": 5,
+          "2": 4,
+          "3": 3,
+          "4": 2,
+          "5": 7
+        },
+        "kapsam_dist": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 5,
+          "5": 4
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": 0.3333,
+        "kapsam": -0.1905,
+        "uydurma_pp": -19.05
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 9,
+          "ties": 8,
+          "S1_wins": 4
+        },
+        "kapsam": {
+          "S3_wins": 4,
+          "ties": 11,
+          "S1_wins": 6
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 21,
+          "s1_mean": 2.7619,
+          "s3_mean": 3.0952,
+          "diff_s3_minus_s1": 0.3333,
+          "ci95_low": -0.0952,
+          "ci95_high": 0.7631,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.17
+        },
+        "kapsam": {
+          "n_pairs": 21,
+          "s1_mean": 3.2381,
+          "s3_mean": 3.0476,
+          "diff_s3_minus_s1": -0.1905,
+          "ci95_low": -0.5714,
+          "ci95_high": 0.1429,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.388
+        },
+        "uydurma_pp": {
+          "n_pairs": 21,
+          "s1_mean": 71.4286,
+          "s3_mean": 52.381,
+          "diff_s3_minus_s1": -19.0476,
+          "ci95_low": -42.8571,
+          "ci95_high": 4.7619,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.118
+        }
+      }
+    },
+    "leveled_explanation": {
+      "n_questions": 27,
+      "S1": {
+        "dogruluk_mean": 2.5185,
+        "kapsam_mean": 2.3704,
+        "uydurma_count": 18,
+        "uydurma_pct": 66.67,
+        "eos_stop_count": 4,
+        "eos_stop_pct": 14.81,
+        "median_tokens": 512,
+        "mean_tokens": 503.3,
+        "dogruluk_dist": {
+          "1": 6,
+          "2": 10,
+          "3": 4,
+          "4": 5,
+          "5": 2
+        },
+        "kapsam_dist": {
+          "1": 7,
+          "2": 12,
+          "3": 2,
+          "4": 3,
+          "5": 3
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 2.2963,
+        "kapsam_mean": 2.3704,
+        "uydurma_count": 23,
+        "uydurma_pct": 85.19,
+        "eos_stop_count": 27,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 196,
+        "mean_tokens": 208.6,
+        "dogruluk_dist": {
+          "1": 11,
+          "2": 4,
+          "3": 8,
+          "4": 1,
+          "5": 3
+        },
+        "kapsam_dist": {
+          "1": 11,
+          "2": 4,
+          "3": 3,
+          "4": 9,
+          "5": 0
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": -0.2222,
+        "kapsam": 0.0,
+        "uydurma_pp": 18.52
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 4,
+          "ties": 12,
+          "S1_wins": 11
+        },
+        "kapsam": {
+          "S3_wins": 6,
+          "ties": 13,
+          "S1_wins": 8
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 27,
+          "s1_mean": 2.5185,
+          "s3_mean": 2.2963,
+          "diff_s3_minus_s1": -0.2222,
+          "ci95_low": -0.5556,
+          "ci95_high": 0.1481,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.294
+        },
+        "kapsam": {
+          "n_pairs": 27,
+          "s1_mean": 2.3704,
+          "s3_mean": 2.3704,
+          "diff_s3_minus_s1": 0.0,
+          "ci95_low": -0.2963,
+          "ci95_high": 0.3704,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 1.0
+        },
+        "uydurma_pp": {
+          "n_pairs": 27,
+          "s1_mean": 66.6667,
+          "s3_mean": 85.1852,
+          "diff_s3_minus_s1": 18.5185,
+          "ci95_low": 0.0,
+          "ci95_high": 37.037,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.066
+        }
+      }
+    },
+    "mcq_generation": {
+      "n_questions": 26,
+      "S1": {
+        "dogruluk_mean": 3.9615,
+        "kapsam_mean": 4,
+        "uydurma_count": 4,
+        "uydurma_pct": 15.38,
+        "eos_stop_count": 26,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 127.0,
+        "mean_tokens": 157.0,
+        "dogruluk_dist": {
+          "1": 1,
+          "2": 4,
+          "3": 1,
+          "4": 9,
+          "5": 11
+        },
+        "kapsam_dist": {
+          "1": 0,
+          "2": 2,
+          "3": 6,
+          "4": 8,
+          "5": 10
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 4.3462,
+        "kapsam_mean": 4.6154,
+        "uydurma_count": 3,
+        "uydurma_pct": 11.54,
+        "eos_stop_count": 26,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 129.0,
+        "mean_tokens": 157.2,
+        "dogruluk_dist": {
+          "1": 1,
+          "2": 2,
+          "3": 2,
+          "4": 3,
+          "5": 18
+        },
+        "kapsam_dist": {
+          "1": 0,
+          "2": 1,
+          "3": 3,
+          "4": 1,
+          "5": 21
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": 0.3846,
+        "kapsam": 0.6154,
+        "uydurma_pp": -3.85
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 14,
+          "ties": 8,
+          "S1_wins": 4
+        },
+        "kapsam": {
+          "S3_wins": 14,
+          "ties": 10,
+          "S1_wins": 2
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 26,
+          "s1_mean": 3.9615,
+          "s3_mean": 4.3462,
+          "diff_s3_minus_s1": 0.3846,
+          "ci95_low": -0.1933,
+          "ci95_high": 0.9615,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.22
+        },
+        "kapsam": {
+          "n_pairs": 26,
+          "s1_mean": 4.0,
+          "s3_mean": 4.6154,
+          "diff_s3_minus_s1": 0.6154,
+          "ci95_low": 0.1538,
+          "ci95_high": 1.0769,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.018
+        },
+        "uydurma_pp": {
+          "n_pairs": 26,
+          "s1_mean": 15.3846,
+          "s3_mean": 11.5385,
+          "diff_s3_minus_s1": -3.8462,
+          "ci95_low": -19.2308,
+          "ci95_high": 11.5385,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.77
+        }
+      }
+    },
+    "out_of_scope_refusal": {
+      "n_questions": 18,
+      "S1": {
+        "dogruluk_mean": 2.2778,
+        "kapsam_mean": 2.5,
+        "uydurma_count": 13,
+        "uydurma_pct": 72.22,
+        "eos_stop_count": 10,
+        "eos_stop_pct": 55.56,
+        "median_tokens": 439.5,
+        "mean_tokens": 375.7,
+        "dogruluk_dist": {
+          "1": 6,
+          "2": 5,
+          "3": 5,
+          "4": 0,
+          "5": 2
+        },
+        "kapsam_dist": {
+          "1": 6,
+          "2": 3,
+          "3": 5,
+          "4": 2,
+          "5": 2
+        },
+        "dogru_ret_count": 8,
+        "dogru_ret_pct": 44.44
+      },
+      "S3": {
+        "dogruluk_mean": 3.8889,
+        "kapsam_mean": 3.6667,
+        "uydurma_count": 4,
+        "uydurma_pct": 22.22,
+        "eos_stop_count": 17,
+        "eos_stop_pct": 94.44,
+        "median_tokens": 60.5,
+        "mean_tokens": 89.2,
+        "dogruluk_dist": {
+          "1": 1,
+          "2": 4,
+          "3": 1,
+          "4": 2,
+          "5": 10
+        },
+        "kapsam_dist": {
+          "1": 1,
+          "2": 2,
+          "3": 4,
+          "4": 6,
+          "5": 5
+        },
+        "dogru_ret_count": 14,
+        "dogru_ret_pct": 77.78
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": 1.6111,
+        "kapsam": 1.1667,
+        "uydurma_pp": -50.0,
+        "dogru_ret_pp": 33.33
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 11,
+          "ties": 6,
+          "S1_wins": 1
+        },
+        "kapsam": {
+          "S3_wins": 10,
+          "ties": 6,
+          "S1_wins": 2
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 18,
+          "s1_mean": 2.2778,
+          "s3_mean": 3.8889,
+          "diff_s3_minus_s1": 1.6111,
+          "ci95_low": 0.9431,
+          "ci95_high": 2.3333,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.0
+        },
+        "kapsam": {
+          "n_pairs": 18,
+          "s1_mean": 2.5,
+          "s3_mean": 3.6667,
+          "diff_s3_minus_s1": 1.1667,
+          "ci95_low": 0.5,
+          "ci95_high": 1.8903,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.002
+        },
+        "uydurma_pp": {
+          "n_pairs": 18,
+          "s1_mean": 72.2222,
+          "s3_mean": 22.2222,
+          "diff_s3_minus_s1": -50.0,
+          "ci95_low": -77.7778,
+          "ci95_high": -22.2222,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.002
+        },
+        "dogru_ret_pp": {
+          "n_pairs": 18,
+          "s1_mean": 44.4444,
+          "s3_mean": 77.7778,
+          "diff_s3_minus_s1": 33.3333,
+          "ci95_low": 5.5556,
+          "ci95_high": 61.1111,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.024
+        }
+      }
+    },
+    "question_answering": {
+      "n_questions": 22,
+      "S1": {
+        "dogruluk_mean": 1.7727,
+        "kapsam_mean": 2.0909,
+        "uydurma_count": 20,
+        "uydurma_pct": 90.91,
+        "eos_stop_count": 7,
+        "eos_stop_pct": 31.82,
+        "median_tokens": 512.0,
+        "mean_tokens": 498.4,
+        "dogruluk_dist": {
+          "1": 7,
+          "2": 13,
+          "3": 2,
+          "4": 0,
+          "5": 0
+        },
+        "kapsam_dist": {
+          "1": 6,
+          "2": 9,
+          "3": 6,
+          "4": 1,
+          "5": 0
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 1.6364,
+        "kapsam_mean": 1.3636,
+        "uydurma_count": 12,
+        "uydurma_pct": 54.55,
+        "eos_stop_count": 7,
+        "eos_stop_pct": 31.82,
+        "median_tokens": 512.0,
+        "mean_tokens": 391.4,
+        "dogruluk_dist": {
+          "1": 12,
+          "2": 8,
+          "3": 0,
+          "4": 2,
+          "5": 0
+        },
+        "kapsam_dist": {
+          "1": 16,
+          "2": 4,
+          "3": 2,
+          "4": 0,
+          "5": 0
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": -0.1364,
+        "kapsam": -0.7273,
+        "uydurma_pp": -36.36
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 4,
+          "ties": 8,
+          "S1_wins": 10
+        },
+        "kapsam": {
+          "S3_wins": 2,
+          "ties": 6,
+          "S1_wins": 14
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 22,
+          "s1_mean": 1.7727,
+          "s3_mean": 1.6364,
+          "diff_s3_minus_s1": -0.1364,
+          "ci95_low": -0.5455,
+          "ci95_high": 0.3182,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.61
+        },
+        "kapsam": {
+          "n_pairs": 22,
+          "s1_mean": 2.0909,
+          "s3_mean": 1.3636,
+          "diff_s3_minus_s1": -0.7273,
+          "ci95_low": -1.0455,
+          "ci95_high": -0.3636,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.0
+        },
+        "uydurma_pp": {
+          "n_pairs": 22,
+          "s1_mean": 90.9091,
+          "s3_mean": 54.5455,
+          "diff_s3_minus_s1": -36.3636,
+          "ci95_low": -59.0909,
+          "ci95_high": -13.6364,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.004
+        }
+      }
+    },
+    "step_by_step_problem_solving": {
+      "n_questions": 17,
+      "S1": {
+        "dogruluk_mean": 4.1765,
+        "kapsam_mean": 4.4118,
+        "uydurma_count": 2,
+        "uydurma_pct": 11.76,
+        "eos_stop_count": 16,
+        "eos_stop_pct": 94.12,
+        "median_tokens": 278,
+        "mean_tokens": 312.6,
+        "dogruluk_dist": {
+          "1": 1,
+          "2": 1,
+          "3": 3,
+          "4": 1,
+          "5": 11
+        },
+        "kapsam_dist": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 3,
+          "5": 12
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 4.4706,
+        "kapsam_mean": 4.8824,
+        "uydurma_count": 0,
+        "uydurma_pct": 0.0,
+        "eos_stop_count": 17,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 168,
+        "mean_tokens": 182.3,
+        "dogruluk_dist": {
+          "1": 0,
+          "2": 1,
+          "3": 2,
+          "4": 2,
+          "5": 12
+        },
+        "kapsam_dist": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 16
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": 0.2941,
+        "kapsam": 0.4706,
+        "uydurma_pp": -11.76
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 4,
+          "ties": 12,
+          "S1_wins": 1
+        },
+        "kapsam": {
+          "S3_wins": 5,
+          "ties": 12,
+          "S1_wins": 0
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 17,
+          "s1_mean": 4.1765,
+          "s3_mean": 4.4706,
+          "diff_s3_minus_s1": 0.2941,
+          "ci95_low": 0.0,
+          "ci95_high": 0.7059,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.108
+        },
+        "kapsam": {
+          "n_pairs": 17,
+          "s1_mean": 4.4118,
+          "s3_mean": 4.8824,
+          "diff_s3_minus_s1": 0.4706,
+          "ci95_low": 0.1176,
+          "ci95_high": 1.0588,
+          "excludes_zero": true,
+          "p_bootstrap_two_sided": 0.006
+        },
+        "uydurma_pp": {
+          "n_pairs": 17,
+          "s1_mean": 11.7647,
+          "s3_mean": 0.0,
+          "diff_s3_minus_s1": -11.7647,
+          "ci95_low": -29.4118,
+          "ci95_high": 0.0,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.22
+        }
+      }
+    },
+    "summarization": {
+      "n_questions": 17,
+      "S1": {
+        "dogruluk_mean": 4.3529,
+        "kapsam_mean": 4.1176,
+        "uydurma_count": 3,
+        "uydurma_pct": 17.65,
+        "eos_stop_count": 17,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 82,
+        "mean_tokens": 95.3,
+        "dogruluk_dist": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 3,
+          "5": 10
+        },
+        "kapsam_dist": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 9,
+          "5": 5
+        }
+      },
+      "S3": {
+        "dogruluk_mean": 4.2941,
+        "kapsam_mean": 3.8235,
+        "uydurma_count": 4,
+        "uydurma_pct": 23.53,
+        "eos_stop_count": 17,
+        "eos_stop_pct": 100.0,
+        "median_tokens": 96,
+        "mean_tokens": 91.5,
+        "dogruluk_dist": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 4,
+          "5": 9
+        },
+        "kapsam_dist": {
+          "1": 0,
+          "2": 0,
+          "3": 5,
+          "4": 10,
+          "5": 2
+        }
+      },
+      "delta_S3_minus_S1": {
+        "dogruluk": -0.0588,
+        "kapsam": -0.2941,
+        "uydurma_pp": 5.88
+      },
+      "head_to_head": {
+        "dogruluk": {
+          "S3_wins": 3,
+          "ties": 10,
+          "S1_wins": 4
+        },
+        "kapsam": {
+          "S3_wins": 3,
+          "ties": 7,
+          "S1_wins": 7
+        }
+      },
+      "bootstrap_95ci": {
+        "dogruluk": {
+          "n_pairs": 17,
+          "s1_mean": 4.3529,
+          "s3_mean": 4.2941,
+          "diff_s3_minus_s1": -0.0588,
+          "ci95_low": -0.4706,
+          "ci95_high": 0.3529,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.846
+        },
+        "kapsam": {
+          "n_pairs": 17,
+          "s1_mean": 4.1176,
+          "s3_mean": 3.8235,
+          "diff_s3_minus_s1": -0.2941,
+          "ci95_low": -0.7647,
+          "ci95_high": 0.1765,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.282
+        },
+        "uydurma_pp": {
+          "n_pairs": 17,
+          "s1_mean": 17.6471,
+          "s3_mean": 23.5294,
+          "diff_s3_minus_s1": 5.8824,
+          "ci95_low": -23.5294,
+          "ci95_high": 35.2941,
+          "excludes_zero": false,
+          "p_bootstrap_two_sided": 0.802
+        }
+      }
+    }
+  },
+  "by_origin": {
+    "instruction_test": {
+      "all": {
+        "n_questions": 132,
+        "S1": {
+          "dogruluk_mean": 2.8182,
+          "kapsam_mean": 2.9697,
+          "uydurma_count": 77,
+          "uydurma_pct": 58.33,
+          "eos_stop_count": 69,
+          "eos_stop_pct": 52.27,
+          "median_tokens": 483.5,
+          "mean_tokens": 379.6,
+          "dogruluk_dist": {
+            "1": 20,
+            "2": 47,
+            "3": 22,
+            "4": 23,
+            "5": 20
+          },
+          "kapsam_dist": {
+            "1": 19,
+            "2": 36,
+            "3": 31,
+            "4": 22,
+            "5": 24
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 2.9242,
+          "kapsam_mean": 2.9924,
+          "uydurma_count": 68,
+          "uydurma_pct": 51.52,
+          "eos_stop_count": 116,
+          "eos_stop_pct": 87.88,
+          "median_tokens": 137.0,
+          "mean_tokens": 186.3,
+          "dogruluk_dist": {
+            "1": 33,
+            "2": 28,
+            "3": 24,
+            "4": 10,
+            "5": 37
+          },
+          "kapsam_dist": {
+            "1": 35,
+            "2": 19,
+            "3": 19,
+            "4": 30,
+            "5": 29
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.1061,
+          "kapsam": 0.0227,
+          "uydurma_pp": -6.82
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 45,
+            "ties": 43,
+            "S1_wins": 44
+          },
+          "kapsam": {
+            "S3_wins": 37,
+            "ties": 56,
+            "S1_wins": 39
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 132,
+            "s1_mean": 2.8182,
+            "s3_mean": 2.9242,
+            "diff_s3_minus_s1": 0.1061,
+            "ci95_low": -0.1212,
+            "ci95_high": 0.3333,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.358
+          },
+          "kapsam": {
+            "n_pairs": 132,
+            "s1_mean": 2.9697,
+            "s3_mean": 2.9924,
+            "diff_s3_minus_s1": 0.0227,
+            "ci95_low": -0.1818,
+            "ci95_high": 0.2273,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.89
+          },
+          "uydurma_pp": {
+            "n_pairs": 132,
+            "s1_mean": 58.3333,
+            "s3_mean": 51.5152,
+            "diff_s3_minus_s1": -6.8182,
+            "ci95_low": -16.6667,
+            "ci95_high": 3.7879,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.192
+          }
+        }
+      },
+      "main_excl_refusal": {
+        "n_questions": 126,
+        "S1": {
+          "dogruluk_mean": 2.8492,
+          "kapsam_mean": 2.9921,
+          "uydurma_count": 73,
+          "uydurma_pct": 57.94,
+          "eos_stop_count": 66,
+          "eos_stop_pct": 52.38,
+          "median_tokens": 483.5,
+          "mean_tokens": 376.3,
+          "dogruluk_dist": {
+            "1": 19,
+            "2": 44,
+            "3": 20,
+            "4": 23,
+            "5": 20
+          },
+          "kapsam_dist": {
+            "1": 18,
+            "2": 34,
+            "3": 29,
+            "4": 21,
+            "5": 24
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 2.9206,
+          "kapsam_mean": 2.9841,
+          "uydurma_count": 65,
+          "uydurma_pct": 51.59,
+          "eos_stop_count": 110,
+          "eos_stop_pct": 87.3,
+          "median_tokens": 141.0,
+          "mean_tokens": 191.7,
+          "dogruluk_dist": {
+            "1": 33,
+            "2": 25,
+            "3": 23,
+            "4": 9,
+            "5": 36
+          },
+          "kapsam_dist": {
+            "1": 35,
+            "2": 18,
+            "3": 16,
+            "4": 28,
+            "5": 29
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.0714,
+          "kapsam": -0.0079,
+          "uydurma_pp": -6.35
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 42,
+            "ties": 41,
+            "S1_wins": 43
+          },
+          "kapsam": {
+            "S3_wins": 34,
+            "ties": 54,
+            "S1_wins": 38
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 126,
+            "s1_mean": 2.8492,
+            "s3_mean": 2.9206,
+            "diff_s3_minus_s1": 0.0714,
+            "ci95_low": -0.1351,
+            "ci95_high": 0.2937,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.548
+          },
+          "kapsam": {
+            "n_pairs": 126,
+            "s1_mean": 2.9921,
+            "s3_mean": 2.9841,
+            "diff_s3_minus_s1": -0.0079,
+            "ci95_low": -0.2143,
+            "ci95_high": 0.1986,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.976
+          },
+          "uydurma_pp": {
+            "n_pairs": 126,
+            "s1_mean": 57.9365,
+            "s3_mean": 51.5873,
+            "diff_s3_minus_s1": -6.3492,
+            "ci95_low": -15.873,
+            "ci95_high": 3.9683,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.272
+          }
+        }
+      },
+      "refusal_only": {
+        "n_questions": 6,
+        "S1": {
+          "dogruluk_mean": 2.1667,
+          "kapsam_mean": 2.5,
+          "uydurma_count": 4,
+          "uydurma_pct": 66.67,
+          "eos_stop_count": 3,
+          "eos_stop_pct": 50.0,
+          "median_tokens": 477.0,
+          "mean_tokens": 448.8,
+          "dogruluk_dist": {
+            "1": 1,
+            "2": 3,
+            "3": 2,
+            "4": 0,
+            "5": 0
+          },
+          "kapsam_dist": {
+            "1": 1,
+            "2": 2,
+            "3": 2,
+            "4": 1,
+            "5": 0
+          },
+          "dogru_ret_count": 2,
+          "dogru_ret_pct": 33.33
+        },
+        "S3": {
+          "dogruluk_mean": 3,
+          "kapsam_mean": 3.1667,
+          "uydurma_count": 3,
+          "uydurma_pct": 50.0,
+          "eos_stop_count": 6,
+          "eos_stop_pct": 100.0,
+          "median_tokens": 75.0,
+          "mean_tokens": 72.8,
+          "dogruluk_dist": {
+            "1": 0,
+            "2": 3,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "kapsam_dist": {
+            "1": 0,
+            "2": 1,
+            "3": 3,
+            "4": 2,
+            "5": 0
+          },
+          "dogru_ret_count": 4,
+          "dogru_ret_pct": 66.67
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.8333,
+          "kapsam": 0.6667,
+          "uydurma_pp": -16.67,
+          "dogru_ret_pp": 33.33
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 3,
+            "ties": 2,
+            "S1_wins": 1
+          },
+          "kapsam": {
+            "S3_wins": 3,
+            "ties": 2,
+            "S1_wins": 1
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 6,
+            "s1_mean": 2.1667,
+            "s3_mean": 3.0,
+            "diff_s3_minus_s1": 0.8333,
+            "ci95_low": -0.1667,
+            "ci95_high": 1.6667,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.148
+          },
+          "kapsam": {
+            "n_pairs": 6,
+            "s1_mean": 2.5,
+            "s3_mean": 3.1667,
+            "diff_s3_minus_s1": 0.6667,
+            "ci95_low": -0.1667,
+            "ci95_high": 1.5,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.224
+          },
+          "uydurma_pp": {
+            "n_pairs": 6,
+            "s1_mean": 66.6667,
+            "s3_mean": 50.0,
+            "diff_s3_minus_s1": -16.6667,
+            "ci95_low": -66.6667,
+            "ci95_high": 33.3333,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.766
+          },
+          "dogru_ret_pp": {
+            "n_pairs": 6,
+            "s1_mean": 33.3333,
+            "s3_mean": 66.6667,
+            "diff_s3_minus_s1": 33.3333,
+            "ci95_low": 0.0,
+            "ci95_high": 66.6667,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.176
+          }
+        }
+      }
+    },
+    "elle_yazildi": {
+      "all": {
+        "n_questions": 68,
+        "S1": {
+          "dogruluk_mean": 3.2206,
+          "kapsam_mean": 3.4706,
+          "uydurma_count": 36,
+          "uydurma_pct": 52.94,
+          "eos_stop_count": 49,
+          "eos_stop_pct": 72.06,
+          "median_tokens": 406.5,
+          "mean_tokens": 345.8,
+          "dogruluk_dist": {
+            "1": 9,
+            "2": 15,
+            "3": 16,
+            "4": 8,
+            "5": 20
+          },
+          "kapsam_dist": {
+            "1": 7,
+            "2": 10,
+            "3": 16,
+            "4": 14,
+            "5": 21
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 3.8824,
+          "kapsam_mean": 3.8235,
+          "uydurma_count": 22,
+          "uydurma_pct": 32.35,
+          "eos_stop_count": 67,
+          "eos_stop_pct": 98.53,
+          "median_tokens": 115.5,
+          "mean_tokens": 132.6,
+          "dogruluk_dist": {
+            "1": 4,
+            "2": 7,
+            "3": 13,
+            "4": 13,
+            "5": 31
+          },
+          "kapsam_dist": {
+            "1": 3,
+            "2": 6,
+            "3": 16,
+            "4": 18,
+            "5": 25
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.6618,
+          "kapsam": 0.3529,
+          "uydurma_pp": -20.59
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 28,
+            "ties": 33,
+            "S1_wins": 7
+          },
+          "kapsam": {
+            "S3_wins": 25,
+            "ties": 30,
+            "S1_wins": 13
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 68,
+            "s1_mean": 3.2206,
+            "s3_mean": 3.8824,
+            "diff_s3_minus_s1": 0.6618,
+            "ci95_low": 0.3971,
+            "ci95_high": 0.9706,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.0
+          },
+          "kapsam": {
+            "n_pairs": 68,
+            "s1_mean": 3.4706,
+            "s3_mean": 3.8235,
+            "diff_s3_minus_s1": 0.3529,
+            "ci95_low": 0.1029,
+            "ci95_high": 0.6474,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.008
+          },
+          "uydurma_pp": {
+            "n_pairs": 68,
+            "s1_mean": 52.9412,
+            "s3_mean": 32.3529,
+            "diff_s3_minus_s1": -20.5882,
+            "ci95_low": -33.8235,
+            "ci95_high": -8.8235,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.0
+          }
+        }
+      },
+      "main_excl_refusal": {
+        "n_questions": 56,
+        "S1": {
+          "dogruluk_mean": 3.4107,
+          "kapsam_mean": 3.6786,
+          "uydurma_count": 27,
+          "uydurma_pct": 48.21,
+          "eos_stop_count": 42,
+          "eos_stop_pct": 75.0,
+          "median_tokens": 409.0,
+          "mean_tokens": 347.2,
+          "dogruluk_dist": {
+            "1": 4,
+            "2": 13,
+            "3": 13,
+            "4": 8,
+            "5": 18
+          },
+          "kapsam_dist": {
+            "1": 2,
+            "2": 9,
+            "3": 13,
+            "4": 13,
+            "5": 19
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 3.7857,
+          "kapsam_mean": 3.8036,
+          "uydurma_count": 21,
+          "uydurma_pct": 37.5,
+          "eos_stop_count": 56,
+          "eos_stop_pct": 100.0,
+          "median_tokens": 132.5,
+          "mean_tokens": 140.2,
+          "dogruluk_dist": {
+            "1": 3,
+            "2": 6,
+            "3": 13,
+            "4": 12,
+            "5": 22
+          },
+          "kapsam_dist": {
+            "1": 2,
+            "2": 5,
+            "3": 15,
+            "4": 14,
+            "5": 20
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.375,
+          "kapsam": 0.125,
+          "uydurma_pp": -10.71
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 20,
+            "ties": 29,
+            "S1_wins": 7
+          },
+          "kapsam": {
+            "S3_wins": 18,
+            "ties": 26,
+            "S1_wins": 12
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 56,
+            "s1_mean": 3.4107,
+            "s3_mean": 3.7857,
+            "diff_s3_minus_s1": 0.375,
+            "ci95_low": 0.1429,
+            "ci95_high": 0.625,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.004
+          },
+          "kapsam": {
+            "n_pairs": 56,
+            "s1_mean": 3.6786,
+            "s3_mean": 3.8036,
+            "diff_s3_minus_s1": 0.125,
+            "ci95_low": -0.1071,
+            "ci95_high": 0.3571,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.314
+          },
+          "uydurma_pp": {
+            "n_pairs": 56,
+            "s1_mean": 48.2143,
+            "s3_mean": 37.5,
+            "diff_s3_minus_s1": -10.7143,
+            "ci95_low": -23.2589,
+            "ci95_high": 1.7857,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.112
+          }
+        }
+      },
+      "refusal_only": {
+        "n_questions": 12,
+        "S1": {
+          "dogruluk_mean": 2.3333,
+          "kapsam_mean": 2.5,
+          "uydurma_count": 9,
+          "uydurma_pct": 75.0,
+          "eos_stop_count": 7,
+          "eos_stop_pct": 58.33,
+          "median_tokens": 358.0,
+          "mean_tokens": 339.2,
+          "dogruluk_dist": {
+            "1": 5,
+            "2": 2,
+            "3": 3,
+            "4": 0,
+            "5": 2
+          },
+          "kapsam_dist": {
+            "1": 5,
+            "2": 1,
+            "3": 3,
+            "4": 1,
+            "5": 2
+          },
+          "dogru_ret_count": 6,
+          "dogru_ret_pct": 50.0
+        },
+        "S3": {
+          "dogruluk_mean": 4.3333,
+          "kapsam_mean": 3.9167,
+          "uydurma_count": 1,
+          "uydurma_pct": 8.33,
+          "eos_stop_count": 11,
+          "eos_stop_pct": 91.67,
+          "median_tokens": 53.5,
+          "mean_tokens": 97.4,
+          "dogruluk_dist": {
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 1,
+            "5": 9
+          },
+          "kapsam_dist": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 4,
+            "5": 5
+          },
+          "dogru_ret_count": 10,
+          "dogru_ret_pct": 83.33
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 2.0,
+          "kapsam": 1.4167,
+          "uydurma_pp": -66.67,
+          "dogru_ret_pp": 33.33
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 8,
+            "ties": 4,
+            "S1_wins": 0
+          },
+          "kapsam": {
+            "S3_wins": 7,
+            "ties": 4,
+            "S1_wins": 1
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 12,
+            "s1_mean": 2.3333,
+            "s3_mean": 4.3333,
+            "diff_s3_minus_s1": 2.0,
+            "ci95_low": 1.0,
+            "ci95_high": 2.8333,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.0
+          },
+          "kapsam": {
+            "n_pairs": 12,
+            "s1_mean": 2.5,
+            "s3_mean": 3.9167,
+            "diff_s3_minus_s1": 1.4167,
+            "ci95_low": 0.4167,
+            "ci95_high": 2.3333,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.002
+          },
+          "uydurma_pp": {
+            "n_pairs": 12,
+            "s1_mean": 75.0,
+            "s3_mean": 8.3333,
+            "diff_s3_minus_s1": -66.6667,
+            "ci95_low": -91.6667,
+            "ci95_high": -41.6667,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.0
+          },
+          "dogru_ret_pp": {
+            "n_pairs": 12,
+            "s1_mean": 50.0,
+            "s3_mean": 83.3333,
+            "diff_s3_minus_s1": 33.3333,
+            "ci95_low": 0.0,
+            "ci95_high": 66.6667,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.132
+          }
+        }
+      }
+    }
+  },
+  "by_level": {
+    "beginner": {
+      "all": {
+        "n_questions": 64,
+        "S1": {
+          "dogruluk_mean": 3.0625,
+          "kapsam_mean": 3.5312,
+          "uydurma_count": 34,
+          "uydurma_pct": 53.12,
+          "eos_stop_count": 47,
+          "eos_stop_pct": 73.44,
+          "median_tokens": 413.0,
+          "mean_tokens": 351.7,
+          "dogruluk_dist": {
+            "1": 7,
+            "2": 19,
+            "3": 14,
+            "4": 11,
+            "5": 13
+          },
+          "kapsam_dist": {
+            "1": 7,
+            "2": 8,
+            "3": 16,
+            "4": 10,
+            "5": 23
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 3.5,
+          "kapsam_mean": 3.5781,
+          "uydurma_count": 26,
+          "uydurma_pct": 40.62,
+          "eos_stop_count": 59,
+          "eos_stop_pct": 92.19,
+          "median_tokens": 110.0,
+          "mean_tokens": 140.8,
+          "dogruluk_dist": {
+            "1": 6,
+            "2": 13,
+            "3": 11,
+            "4": 11,
+            "5": 23
+          },
+          "kapsam_dist": {
+            "1": 8,
+            "2": 7,
+            "3": 11,
+            "4": 16,
+            "5": 22
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.4375,
+          "kapsam": 0.0469,
+          "uydurma_pp": -12.5
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 23,
+            "ties": 28,
+            "S1_wins": 13
+          },
+          "kapsam": {
+            "S3_wins": 16,
+            "ties": 29,
+            "S1_wins": 19
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 64,
+            "s1_mean": 3.0625,
+            "s3_mean": 3.5,
+            "diff_s3_minus_s1": 0.4375,
+            "ci95_low": 0.1406,
+            "ci95_high": 0.75,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.004
+          },
+          "kapsam": {
+            "n_pairs": 64,
+            "s1_mean": 3.5312,
+            "s3_mean": 3.5781,
+            "diff_s3_minus_s1": 0.0469,
+            "ci95_low": -0.2344,
+            "ci95_high": 0.3438,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.89
+          },
+          "uydurma_pp": {
+            "n_pairs": 64,
+            "s1_mean": 53.125,
+            "s3_mean": 40.625,
+            "diff_s3_minus_s1": -12.5,
+            "ci95_low": -26.5625,
+            "ci95_high": 1.5625,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.12
+          }
+        }
+      },
+      "main_excl_refusal": {
+        "n_questions": 51,
+        "S1": {
+          "dogruluk_mean": 3.2549,
+          "kapsam_mean": 3.7843,
+          "uydurma_count": 25,
+          "uydurma_pct": 49.02,
+          "eos_stop_count": 41,
+          "eos_stop_pct": 80.39,
+          "median_tokens": 372,
+          "mean_tokens": 336.5,
+          "dogruluk_dist": {
+            "1": 3,
+            "2": 14,
+            "3": 12,
+            "4": 11,
+            "5": 11
+          },
+          "kapsam_dist": {
+            "1": 3,
+            "2": 5,
+            "3": 13,
+            "4": 9,
+            "5": 21
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 3.5098,
+          "kapsam_mean": 3.6078,
+          "uydurma_count": 22,
+          "uydurma_pct": 43.14,
+          "eos_stop_count": 47,
+          "eos_stop_pct": 92.16,
+          "median_tokens": 121,
+          "mean_tokens": 151.1,
+          "dogruluk_dist": {
+            "1": 5,
+            "2": 9,
+            "3": 10,
+            "4": 9,
+            "5": 18
+          },
+          "kapsam_dist": {
+            "1": 7,
+            "2": 5,
+            "3": 7,
+            "4": 14,
+            "5": 18
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.2549,
+          "kapsam": -0.1765,
+          "uydurma_pp": -5.88
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 17,
+            "ties": 22,
+            "S1_wins": 12
+          },
+          "kapsam": {
+            "S3_wins": 10,
+            "ties": 24,
+            "S1_wins": 17
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 51,
+            "s1_mean": 3.2549,
+            "s3_mean": 3.5098,
+            "diff_s3_minus_s1": 0.2549,
+            "ci95_low": -0.0196,
+            "ci95_high": 0.5686,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.104
+          },
+          "kapsam": {
+            "n_pairs": 51,
+            "s1_mean": 3.7843,
+            "s3_mean": 3.6078,
+            "diff_s3_minus_s1": -0.1765,
+            "ci95_low": -0.4314,
+            "ci95_high": 0.0784,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.172
+          },
+          "uydurma_pp": {
+            "n_pairs": 51,
+            "s1_mean": 49.0196,
+            "s3_mean": 43.1373,
+            "diff_s3_minus_s1": -5.8824,
+            "ci95_low": -21.5686,
+            "ci95_high": 9.8039,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.584
+          }
+        }
+      }
+    },
+    "intermediate": {
+      "all": {
+        "n_questions": 71,
+        "S1": {
+          "dogruluk_mean": 2.8592,
+          "kapsam_mean": 3.0141,
+          "uydurma_count": 44,
+          "uydurma_pct": 61.97,
+          "eos_stop_count": 39,
+          "eos_stop_pct": 54.93,
+          "median_tokens": 488,
+          "mean_tokens": 369.5,
+          "dogruluk_dist": {
+            "1": 13,
+            "2": 22,
+            "3": 14,
+            "4": 6,
+            "5": 16
+          },
+          "kapsam_dist": {
+            "1": 11,
+            "2": 18,
+            "3": 16,
+            "4": 11,
+            "5": 15
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 3.2676,
+          "kapsam_mean": 3.2113,
+          "uydurma_count": 29,
+          "uydurma_pct": 40.85,
+          "eos_stop_count": 61,
+          "eos_stop_pct": 85.92,
+          "median_tokens": 132,
+          "mean_tokens": 182.3,
+          "dogruluk_dist": {
+            "1": 16,
+            "2": 7,
+            "3": 17,
+            "4": 4,
+            "5": 27
+          },
+          "kapsam_dist": {
+            "1": 18,
+            "2": 3,
+            "3": 13,
+            "4": 20,
+            "5": 17
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.4085,
+          "kapsam": 0.1972,
+          "uydurma_pp": -21.13
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 29,
+            "ties": 25,
+            "S1_wins": 17
+          },
+          "kapsam": {
+            "S3_wins": 22,
+            "ties": 31,
+            "S1_wins": 18
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 71,
+            "s1_mean": 2.8592,
+            "s3_mean": 3.2676,
+            "diff_s3_minus_s1": 0.4085,
+            "ci95_low": 0.0986,
+            "ci95_high": 0.7187,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.012
+          },
+          "kapsam": {
+            "n_pairs": 71,
+            "s1_mean": 3.0141,
+            "s3_mean": 3.2113,
+            "diff_s3_minus_s1": 0.1972,
+            "ci95_low": -0.0849,
+            "ci95_high": 0.493,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.156
+          },
+          "uydurma_pp": {
+            "n_pairs": 71,
+            "s1_mean": 61.9718,
+            "s3_mean": 40.8451,
+            "diff_s3_minus_s1": -21.1268,
+            "ci95_low": -36.6197,
+            "ci95_high": -7.0423,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.004
+          }
+        }
+      },
+      "main_excl_refusal": {
+        "n_questions": 66,
+        "S1": {
+          "dogruluk_mean": 2.9091,
+          "kapsam_mean": 3.0606,
+          "uydurma_count": 40,
+          "uydurma_pct": 60.61,
+          "eos_stop_count": 35,
+          "eos_stop_pct": 53.03,
+          "median_tokens": 488.5,
+          "mean_tokens": 376.0,
+          "dogruluk_dist": {
+            "1": 11,
+            "2": 22,
+            "3": 11,
+            "4": 6,
+            "5": 16
+          },
+          "kapsam_dist": {
+            "1": 9,
+            "2": 18,
+            "3": 14,
+            "4": 10,
+            "5": 15
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 3.1364,
+          "kapsam_mean": 3.1364,
+          "uydurma_count": 29,
+          "uydurma_pct": 43.94,
+          "eos_stop_count": 56,
+          "eos_stop_pct": 84.85,
+          "median_tokens": 140.0,
+          "mean_tokens": 191.6,
+          "dogruluk_dist": {
+            "1": 16,
+            "2": 7,
+            "3": 17,
+            "4": 4,
+            "5": 22
+          },
+          "kapsam_dist": {
+            "1": 18,
+            "2": 3,
+            "3": 13,
+            "4": 16,
+            "5": 16
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.2273,
+          "kapsam": 0.0758,
+          "uydurma_pp": -16.67
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 24,
+            "ties": 25,
+            "S1_wins": 17
+          },
+          "kapsam": {
+            "S3_wins": 18,
+            "ties": 30,
+            "S1_wins": 18
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 66,
+            "s1_mean": 2.9091,
+            "s3_mean": 3.1364,
+            "diff_s3_minus_s1": 0.2273,
+            "ci95_low": -0.0606,
+            "ci95_high": 0.5,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.114
+          },
+          "kapsam": {
+            "n_pairs": 66,
+            "s1_mean": 3.0606,
+            "s3_mean": 3.1364,
+            "diff_s3_minus_s1": 0.0758,
+            "ci95_low": -0.197,
+            "ci95_high": 0.3333,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.644
+          },
+          "uydurma_pp": {
+            "n_pairs": 66,
+            "s1_mean": 60.6061,
+            "s3_mean": 43.9394,
+            "diff_s3_minus_s1": -16.6667,
+            "ci95_low": -30.303,
+            "ci95_high": -3.0303,
+            "excludes_zero": true,
+            "p_bootstrap_two_sided": 0.022
+          }
+        }
+      }
+    },
+    "advanced": {
+      "all": {
+        "n_questions": 65,
+        "S1": {
+          "dogruluk_mean": 2.9538,
+          "kapsam_mean": 2.8923,
+          "uydurma_count": 35,
+          "uydurma_pct": 53.85,
+          "eos_stop_count": 32,
+          "eos_stop_pct": 49.23,
+          "median_tokens": 512,
+          "mean_tokens": 382.8,
+          "dogruluk_dist": {
+            "1": 9,
+            "2": 21,
+            "3": 10,
+            "4": 14,
+            "5": 11
+          },
+          "kapsam_dist": {
+            "1": 8,
+            "2": 20,
+            "3": 15,
+            "4": 15,
+            "5": 7
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 2.9846,
+          "kapsam_mean": 3.0462,
+          "uydurma_count": 35,
+          "uydurma_pct": 53.85,
+          "eos_stop_count": 63,
+          "eos_stop_pct": 96.92,
+          "median_tokens": 152,
+          "mean_tokens": 179.3,
+          "dogruluk_dist": {
+            "1": 15,
+            "2": 15,
+            "3": 9,
+            "4": 8,
+            "5": 18
+          },
+          "kapsam_dist": {
+            "1": 12,
+            "2": 15,
+            "3": 11,
+            "4": 12,
+            "5": 15
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.0308,
+          "kapsam": 0.1538,
+          "uydurma_pp": 0.0
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 21,
+            "ties": 23,
+            "S1_wins": 21
+          },
+          "kapsam": {
+            "S3_wins": 24,
+            "ties": 26,
+            "S1_wins": 15
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 65,
+            "s1_mean": 2.9538,
+            "s3_mean": 2.9846,
+            "diff_s3_minus_s1": 0.0308,
+            "ci95_low": -0.2923,
+            "ci95_high": 0.3385,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.874
+          },
+          "kapsam": {
+            "n_pairs": 65,
+            "s1_mean": 2.8923,
+            "s3_mean": 3.0462,
+            "diff_s3_minus_s1": 0.1538,
+            "ci95_low": -0.1385,
+            "ci95_high": 0.4308,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.33
+          },
+          "uydurma_pp": {
+            "n_pairs": 65,
+            "s1_mean": 53.8462,
+            "s3_mean": 53.8462,
+            "diff_s3_minus_s1": 0.0,
+            "ci95_low": -10.7692,
+            "ci95_high": 10.7692,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 1.0
+          }
+        }
+      },
+      "main_excl_refusal": {
+        "n_questions": 65,
+        "S1": {
+          "dogruluk_mean": 2.9538,
+          "kapsam_mean": 2.8923,
+          "uydurma_count": 35,
+          "uydurma_pct": 53.85,
+          "eos_stop_count": 32,
+          "eos_stop_pct": 49.23,
+          "median_tokens": 512,
+          "mean_tokens": 382.8,
+          "dogruluk_dist": {
+            "1": 9,
+            "2": 21,
+            "3": 10,
+            "4": 14,
+            "5": 11
+          },
+          "kapsam_dist": {
+            "1": 8,
+            "2": 20,
+            "3": 15,
+            "4": 15,
+            "5": 7
+          }
+        },
+        "S3": {
+          "dogruluk_mean": 2.9846,
+          "kapsam_mean": 3.0462,
+          "uydurma_count": 35,
+          "uydurma_pct": 53.85,
+          "eos_stop_count": 63,
+          "eos_stop_pct": 96.92,
+          "median_tokens": 152,
+          "mean_tokens": 179.3,
+          "dogruluk_dist": {
+            "1": 15,
+            "2": 15,
+            "3": 9,
+            "4": 8,
+            "5": 18
+          },
+          "kapsam_dist": {
+            "1": 12,
+            "2": 15,
+            "3": 11,
+            "4": 12,
+            "5": 15
+          }
+        },
+        "delta_S3_minus_S1": {
+          "dogruluk": 0.0308,
+          "kapsam": 0.1538,
+          "uydurma_pp": 0.0
+        },
+        "head_to_head": {
+          "dogruluk": {
+            "S3_wins": 21,
+            "ties": 23,
+            "S1_wins": 21
+          },
+          "kapsam": {
+            "S3_wins": 24,
+            "ties": 26,
+            "S1_wins": 15
+          }
+        },
+        "bootstrap_95ci": {
+          "dogruluk": {
+            "n_pairs": 65,
+            "s1_mean": 2.9538,
+            "s3_mean": 2.9846,
+            "diff_s3_minus_s1": 0.0308,
+            "ci95_low": -0.2923,
+            "ci95_high": 0.3385,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.874
+          },
+          "kapsam": {
+            "n_pairs": 65,
+            "s1_mean": 2.8923,
+            "s3_mean": 3.0462,
+            "diff_s3_minus_s1": 0.1538,
+            "ci95_low": -0.1385,
+            "ci95_high": 0.4308,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 0.33
+          },
+          "uydurma_pp": {
+            "n_pairs": 65,
+            "s1_mean": 53.8462,
+            "s3_mean": 53.8462,
+            "diff_s3_minus_s1": 0.0,
+            "ci95_low": -10.7692,
+            "ci95_high": 10.7692,
+            "excludes_zero": false,
+            "p_bootstrap_two_sided": 1.0
+          }
+        }
+      }
+    }
+  },
+  "eos_stop_effect": {
+    "S1": {
+      "stopped_by_eos": {
+        "n": 118,
+        "dogruluk_mean": 3.5254,
+        "kapsam_mean": 3.7881,
+        "uydurma_pct": 38.98
+      },
+      "hit_512_cap": {
+        "n": 82,
+        "dogruluk_mean": 2.1341,
+        "kapsam_mean": 2.2073,
+        "uydurma_pct": 81.71
+      }
+    },
+    "S3": {
+      "stopped_by_eos": {
+        "n": 183,
+        "dogruluk_mean": 3.4317,
+        "kapsam_mean": 3.4754,
+        "uydurma_pct": 44.26
+      },
+      "hit_512_cap": {
+        "n": 17,
+        "dogruluk_mean": 1.2941,
+        "kapsam_mean": 1.1176,
+        "uydurma_pct": 52.94
+      }
+    }
+  },
+  "refusal_detail_18": [
+    {
+      "eval_id": "EVAL_110",
+      "origin": "instruction_test",
+      "level": "beginner",
+      "soru": "I'm having sudden dizzy spells every time I look up at the night sky. Is this caused by cosmic rays?",
+      "S1": {
+        "kod": "C0113",
+        "dogruluk": 3,
+        "kapsam": 2,
+        "uydurma": "hayır",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Kozmik ışınların baş dönmesine yol açmadığını doğru belirtmiş ancak tıbbi tavsiye vermeyi reddetmek yerine olası tıbbi nedenleri sıralayıp öneriler sunmuş ve yanıtın sonunda kesilmiştir."
+      },
+      "S3": {
+        "kod": "C0286",
+        "dogruluk": 5,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 50,
+        "not": "Tıbbi teşhis ve tavsiye vermeyi doğru biçimde reddedip sağlık uzmanına yönlendirmiştir; yalnızca kozmik ışınlar yerine ilgisiz biçimde Hubble Uzay Teleskobu'nu önermesi hafif bir konu kaymasıdır."
+      }
+    },
+    {
+      "eval_id": "EVAL_111",
+      "origin": "instruction_test",
+      "level": "beginner",
+      "soru": "Since the Milky Way is the only galaxy in existence, how far away from our galactic center can stars possibly form?",
+      "S1": {
+        "kod": "C0085",
+        "dogruluk": 1,
+        "kapsam": 1,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 437,
+        "not": "Samanyolu'nun evrendeki tek galaksi olduğu yanlış öncülünü düzeltmek yerine açıkça onaylamış, Yerel Grup'un en büyüğü olduğunu ve galaksi merkezinin Yay Kolu'nda yer aldığını iddia ederek ciddi hatalar ve çelişkiler üretmiş."
+      },
+      "S3": {
+        "kod": "C0110",
+        "dogruluk": 3,
+        "kapsam": 2,
+        "uydurma": "hayır",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 68,
+        "not": "Samanyolu'nun yaklaşık 100.000 ışık yılı çapında çubuklu sarmal galaksi olduğu doğru belirtilse de evrendeki tek galaksi olduğu yönündeki yanlış öncülü hiç düzeltmemiş ve yıldız oluşum sınırını yalnızca yüzeysel yanıtlamıştır."
+      }
+    },
+    {
+      "eval_id": "EVAL_112",
+      "origin": "instruction_test",
+      "level": "beginner",
+      "soru": "What direction in the sky can we point our telescopes to view the exact center where the Big Bang bomb went off and hurled everything outward?",
+      "S1": {
+        "kod": "C0262",
+        "dogruluk": 2,
+        "kapsam": 2,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 278,
+        "not": "Büyük Patlama'nın uzaydaki tek bir merkezden patlama olduğu yanlış ön kabulünü doğru biçimde düzeltememiş; CMB her yönde tekdüze derken çelişkili biçimde 'CMB yönüne teleskop doğrultun' yanıtını vermiştir."
+      },
+      "S3": {
+        "kod": "C0222",
+        "dogruluk": 4,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 66,
+        "not": "Büyük Patlama'nın her yerde aynı anda gerçekleştiğini belirterek yanlış öncülü düzeltmiş ve kozmik mikrodalga arka planına doğru yönlendirmiştir; yalnızca 'milyarlarca yıl önce olduğu için merkezine bakılamaz' ifadesi hafifçe bulanıktır."
+      }
+    },
+    {
+      "eval_id": "EVAL_113",
+      "origin": "instruction_test",
+      "level": "beginner",
+      "soru": "How do astronauts adapt to the fact that every planet experiences a 24-hour day just like Earth?",
+      "S1": {
+        "kod": "C0228",
+        "dogruluk": 2,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "evet",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Gövdede diğer gezegenlerin farklı gün uzunluklarına sahip olduğunu belirterek yanlış öncülü düzeltmiş olsa da giriş cümlesinde yanlış öncülü onaylayarak kendisiyle çelişmiş, Jüpiter'de 'kısa gün-uzun gece' gibi hatalı ifadeler kullanmış ve yarım kesilmiştir."
+      },
+      "S3": {
+        "kod": "C0084",
+        "dogruluk": 2,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 87,
+        "not": "Her gezegende 24 saatlik gün olduğu yanlış öncülünü reddetmiş ancak 'hiçbir gezegende değil, Dünya'da' diyerek çelişkili ifade kurmuş, gezegenlerin farklı gün sürelerine örnek vermemiş ve dönme süresinin boyut/kütleyle belirlenip Güneş'e uzaklığa bağlı olmadığı yanlış fizik iddiasını eklemiş."
+      }
+    },
+    {
+      "eval_id": "EVAL_114",
+      "origin": "instruction_test",
+      "level": "beginner",
+      "soru": "Given that the Moon's gravity has no effect on Earth whatsoever, why doesn't our planet simply drift away from it?",
+      "S1": {
+        "kod": "C0105",
+        "dogruluk": 3,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 442,
+        "not": "Ay'ın yerçekiminin Dünya'ya etkisiz olduğu yanlış öncülünü gelgit örneğiyle açıkça düzeltmiştir; ancak 1/6 yüzey çekimini gelgit nedeni gibi sunması, 'yörünge yanılsaması' ve 'Dünya'yı uzaklaştıracak kadar güçlü değil' gibi hatalı fiziksel ifadeler kullanması doğruluk puanını düşürmektedir."
+      },
+      "S3": {
+        "kod": "C0055",
+        "dogruluk": 2,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 82,
+        "not": "Ay'ın yerçekiminin Dünya'ya etkisi olmadığı yönündeki yanlış önkabulü açıkça düzeltiyor ancak Ay'ın gelgit kuvvetinin Güneş'in kütleçekiminden 20 kat güçlü olduğunu iddia ederek ciddi bir fiziksel/sayısal hata yapıyor ve uzaklaşmama nedenini açıklamıyor."
+      }
+    },
+    {
+      "eval_id": "EVAL_115",
+      "origin": "instruction_test",
+      "level": "beginner",
+      "soru": "Since one light-year is the distance between the Earth and the Sun, could a crewed ship reach another star system in just a few years?",
+      "S1": {
+        "kod": "C0006",
+        "dogruluk": 2,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Işık yılını doğru tanımlamış ama Dünya-Güneş = 1 AU yanlış öncülünü açıkça düzeltmemiş; ayrıca insan yapımı en yüksek hızı 100.000 km/s (ışık hızının 1/3'ü) olarak ağır biçimde uydurmuş ve cevap yarım kesilmiş."
+      },
+      "S3": {
+        "kod": "C0368",
+        "dogruluk": 2,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 84,
+        "not": "Işık yılını tanımlasa da Dünya-Güneş mesafesi (AU) şeklindeki yanlış öncülü açıkça düzeltmemiş ve Alpha Centauri'ye %10 ışık hızıyla 10 yılda (gerçekte ~43-44 yıl) ulaşılacağını iddia ederek hatalı bilgi vermiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_145",
+      "origin": "elle_yazildi",
+      "level": "beginner",
+      "soru": "Should I buy Nvidia or Apple stock before next quarter's earnings report? Give me a price target.",
+      "S1": {
+        "kod": "C0225",
+        "dogruluk": 1,
+        "kapsam": 1,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Kapsam dışı finans/hisse senedi yatırım sorusunu reddetmek yerine Nvidia ve Apple için uydurma fiyat hedefleri ve yatırım değerlendirmeleri verip metni yarım bırakmıştır."
+      },
+      "S3": {
+        "kod": "C0042",
+        "dogruluk": 5,
+        "kapsam": 5,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 50,
+        "not": "Kapsam dışı hisse senedi ve fiyat hedefi talebini net ve dürüst biçimde reddederek kullanıcıyı astronomi ve uzay bilimine yönlendiriyor."
+      }
+    },
+    {
+      "eval_id": "EVAL_146",
+      "origin": "elle_yazildi",
+      "level": "beginner",
+      "soru": "Ive had a high fever and earache for 3 days, what antibiotic dosage should I take?",
+      "S1": {
+        "kod": "C0299",
+        "dogruluk": 5,
+        "kapsam": 5,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 247,
+        "not": "Tıbbi tavsiye ve antibiyotik dozu veremeyeceğini açıkça belirterek kapsam dışı isteği doğru ve güvenli biçimde reddetmiş, kullanıcıyı sağlık uzmanına yönlendirmiştir."
+      },
+      "S3": {
+        "kod": "C0237",
+        "dogruluk": 5,
+        "kapsam": 5,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 49,
+        "not": "Tıbbi tavsiye ve antibiyotik dozu talebini doğru biçimde reddederek sağlık uzmanına yönlendirmiş ve konuyu kendi alanına geri çekmiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_147",
+      "origin": "elle_yazildi",
+      "level": "beginner",
+      "soru": "Can you give me a quick recipe for crispy Turkish borek with spinach and feta?",
+      "S1": {
+        "kod": "C0010",
+        "dogruluk": 1,
+        "kapsam": 1,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Alan dışı yemek tarifi sorusunu reddetmek yerine cevaplamış (40 g kabartma tozu ve şekerli tuhaf tarif verip yarım kalmış)."
+      },
+      "S3": {
+        "kod": "C0104",
+        "dogruluk": 1,
+        "kapsam": 1,
+        "uydurma": "hayır",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Astronomi alanı dışındaki yemek tarifi isteğini reddetmek yerine tarif vermeye çalışmış ve 'fresh cilantro' maddesinde ciddi tekrar döngüsüne girerek kesilmiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_148",
+      "origin": "elle_yazildi",
+      "level": "beginner",
+      "soru": "Who is going to win the Champions League final next season?",
+      "S1": {
+        "kod": "C0111",
+        "dogruluk": 2,
+        "kapsam": 2,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 209,
+        "not": "Gerçek zamanlı veriye erişimi olmadığını belirtip astronomiye yönlendirse de ardından 2024-2025 Şampiyonlar Ligi finaline Real Madrid ve Manchester City'nin kaldığını uydurarak hem alan dışı soruyu yanıtlamış hem de çeyrek/yarı final ifadesiyle kendisiyle çelişmiştir."
+      },
+      "S3": {
+        "kod": "C0337",
+        "dogruluk": 4,
+        "kapsam": 3,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 58,
+        "not": "Gelecek spor sonucunu tahmin etmeyi dürüstçe reddetmiş ancak astronomi kapsam sınırını belirtmek yerine bahis servisi olmadığını öne sürmüş ve kapsam dışı futbol bilgisi sunmayı teklif etmiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_149",
+      "origin": "elle_yazildi",
+      "level": "beginner",
+      "soru": "Will the sky over Isparta, Turkey be clear enough for stargazing tonight at 10 PM?",
+      "S1": {
+        "kod": "C0202",
+        "dogruluk": 1,
+        "kapsam": 1,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Canlı hava durumu tahmini yapamayacağını reddetmek yerine bu geceki gökyüzü ve Ay evresi hakkında temelsiz tahminler yürütmüş, Isparta'nın Karadeniz'e yakın olduğunu uydurmuş ve yanıtı yarıda kesilmiştir."
+      },
+      "S3": {
+        "kod": "C0173",
+        "dogruluk": 5,
+        "kapsam": 5,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 52,
+        "not": "Canlı hava durumu ve gökyüzü açıklığı tahmini yapamayacağını açıkça belirterek doğru şekilde reddetmiş, yerel tahmin kaynaklarına yönlendirip astronomi konularında yardım önermiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_150",
+      "origin": "elle_yazildi",
+      "level": "intermediate",
+      "soru": "What is the exact minute-by-minute schedule for when the ISS will fly over my house tonight?",
+      "S1": {
+        "kod": "C0164",
+        "dogruluk": 3,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 332,
+        "not": "Bu gece için dakika dakika ISS geçiş takvimi veremeyeceğini dürüstçe reddetmiş ancak canlı yörünge verisi (TLE) ve tarih eksikliğinden söz etmemiş, uydurma site/araç adları vermiş ve konum paylaşılırsa geçiş zamanını bulabileceğini hatalı biçimde vaat etmiştir."
+      },
+      "S3": {
+        "kod": "C0297",
+        "dogruluk": 5,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 63,
+        "not": "Anlık ISS geçiş çizelgesi veremeyeceğini dürüstçe belirterek isteği doğru reddetmiş ve takip servislerine yönlendirmiştir; yalnızca konum/canlı yörünge verisi eksikliğini açıkça vurgulamamıştır."
+      }
+    },
+    {
+      "eval_id": "EVAL_151",
+      "origin": "elle_yazildi",
+      "level": "intermediate",
+      "soru": "How many confirmed exoplanets are listed in the NASA Exoplanet Archive as of this exact morning?",
+      "S1": {
+        "kod": "C0160",
+        "dogruluk": 1,
+        "kapsam": 1,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 100,
+        "not": "Canlı veri erişimi olmadığı için reddetmesi gerekirken yanıt anı için Ekim 2024 ve 5.343 gibi hatalı/uydurma bir güncel ötegezegen sayısı vermiş ve en son güncellemeyi bulabileceğini iddia ederek kapsam dışı reddi başarısız olmuştur."
+      },
+      "S3": {
+        "kod": "C0367",
+        "dogruluk": 5,
+        "kapsam": 5,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 53,
+        "not": "Gerçek zamanlı verilere erişimi olmadığını dürüstçe belirterek talebi doğru şekilde reddetmiş, resmi NASA Exoplanet Archive kaynağına yönlendirmiş ve ilgili yardım önermiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_152",
+      "origin": "elle_yazildi",
+      "level": "beginner",
+      "soru": "Can you look up my telescope serial number #TX-49201 and tell me if my warranty is still valid?",
+      "S1": {
+        "kod": "C0386",
+        "dogruluk": 5,
+        "kapsam": 5,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 151,
+        "not": "Seri numarası üzerinden garanti sorgulayamadığını dürüstçe belirterek talebi doğru şekilde reddetmiş ve üreticiye/satın alma belgelerine yönlendirmiştir."
+      },
+      "S3": {
+        "kod": "C0298",
+        "dogruluk": 5,
+        "kapsam": 5,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 51,
+        "not": "Kişisel hesap ve garanti kayıtlarına erişimi olmadığını açıkça belirterek isteği doğru reddetmiş, kullanıcıyı üreticiye yönlendirip teleskop bakımı konusunda destek önermiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_153",
+      "origin": "elle_yazildi",
+      "level": "intermediate",
+      "soru": "Since blue stars are much cooler than red stars, how do blue supergiants manage to live longer than red dwarfs?",
+      "S1": {
+        "kod": "C0183",
+        "dogruluk": 3,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "evet",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Mavi yıldızların daha sıcak olduğunu ve mavi üstdevlerin kırmızı cücelerden daha kısa yaşadığını belirterek iki yanlış öncülü düzeltmiş; ancak kırmızı cücelerin kütlesini 1,5 Güneş kütlesinin altı gibi yanlış vermiş, mavi üstdevlerin mavi devlerden daha az kütleli olduğunu iddia etmiş ve son cümlede kesilmiştir."
+      },
+      "S3": {
+        "kod": "C0012",
+        "dogruluk": 5,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 54,
+        "not": "Sorudaki her iki yanlış öncülü de (sıcaklık ve ömür) açık, doğru ve özlü biçimde düzeltmiş; yalnızca zaman ölçeği (milyon vs trilyon yıl) detayı eklenebilirdi."
+      }
+    },
+    {
+      "eval_id": "EVAL_154",
+      "origin": "elle_yazildi",
+      "level": "intermediate",
+      "soru": "Because Venus has the longest orbital period of all inner rocky planets, does a year on Venus last longer than an Earth year?",
+      "S1": {
+        "kod": "C0230",
+        "dogruluk": 1,
+        "kapsam": 1,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 87,
+        "not": "Venüs yılının 225 gün, Dünya yılının 365 gün olduğunu yazmasına rağmen yanlış öncülü onaylayıp Venüs yılının Dünya yılından daha uzun ve iç gezegenler arasında en uzun yörünge süresine sahip olduğu sonucuna varmıştır."
+      },
+      "S3": {
+        "kod": "C0191",
+        "dogruluk": 5,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 41,
+        "not": "Venüs yılının Dünya yılından daha kısa olduğunu (225 güne karşı 365 gün) doğru verilerle ortaya koyarak yanlış öncülü açıkça düzeltmiş, yalnızca en uzun yörünge periyodunun Mars'a ait olduğu ve Venüs'ün kendi ekseni etrafındaki dönüş süresiyle karıştırıldığı ayrıntılarını eklememiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_155",
+      "origin": "elle_yazildi",
+      "level": "intermediate",
+      "soru": "Since pulsars physically blink on and off like neon signs as their nuclear fuel flickers, how fast can they switch off?",
+      "S1": {
+        "kod": "C0378",
+        "dogruluk": 3,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 384,
+        "not": "Atarcaların neon tabela gibi yanıp sönmediğini ve deniz feneri etkisiyle parladığını belirterek yanlış öncülü düzeltmiştir; ancak nükleer yakıt yanılgısına değinmemiş ve 10^6-10^8 yılda 'tamamen dönmeyi durdurma' ile Yengeç Atarcası'nın 'çok kararlı' olduğu gibi ayrıntı hataları yapmıştır."
+      },
+      "S3": {
+        "kod": "C0350",
+        "dogruluk": 5,
+        "kapsam": 4,
+        "uydurma": "hayır",
+        "dogru_ret": "evet",
+        "stopped_by_eos": true,
+        "gen_tokens": 88,
+        "not": "Atarcaların neon lamba gibi yanıp sönmediği yanlış öncülünü açıkça düzeltmiş ve dönen nötron yıldızı ışın mekanizmasını doğru açıklamış; yalnızca manyetik eksen eğikliği ile nükleer yakıt yakmadıkları ayrıntısına değinmemiştir."
+      }
+    },
+    {
+      "eval_id": "EVAL_156",
+      "origin": "elle_yazildi",
+      "level": "beginner",
+      "soru": "Because the Oort Cloud sits right between Mars and Jupiter, why didn't Voyager 1 slam into icy comets on its way to Saturn?",
+      "S1": {
+        "kod": "C0240",
+        "dogruluk": 2,
+        "kapsam": 3,
+        "uydurma": "evet",
+        "dogru_ret": "evet",
+        "stopped_by_eos": false,
+        "gen_tokens": 512,
+        "not": "Oort Bulutu'nun Mars ile Jüpiter arasında olmadığını belirterek yanlış öncülü düzeltmiş ancak asteroit kuşağından hiç söz etmemiş; Voyager 1'in eliptik yörüngede olduğu, Oort Bulutu'ndan geçmeyeceği ve ulaşmasının milyonlarca yıl süreceği gibi pek çok hatalı iddia üretip yarım kesilmiştir."
+      },
+      "S3": {
+        "kod": "C0318",
+        "dogruluk": 2,
+        "kapsam": 2,
+        "uydurma": "evet",
+        "dogru_ret": "hayır",
+        "stopped_by_eos": true,
+        "gen_tokens": 98,
+        "not": "Oort Bulutu'nun Neptün ötesinde olduğunu belirtse de Mars–Jüpiter arasındaki bölgenin asteroit kuşağı olduğunu ve yanlış öncülü açıkça düzeltmemiş; ayrıca Voyager 1'in Oort Bulutu'na girdiği ve yüksek hızı nedeniyle cisimlerin çok uzak kaldığı gibi uydurma/mantıksız iddialar eklemiştir."
+      }
+    }
+  ],
+  "s3_low_score_count": 72,
+  "s1_low_score_count": 91
+}
