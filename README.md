@@ -4,87 +4,86 @@
 **Proje:** Uzay ve Astronomi Eğitiminde SLM ve RAG Tabanlı Etkileşimli Öğrenme ve Test Sistemi (AstroTutor AI)  
 **Hazırlayan:** Eda GÖGEBAKAN (2211012069) · **Danışman:** Asım Sinan YÜKSEL
 
-AstroTutor-AI, `Qwen/Qwen3-1.7B-Base` küçük dil modelini iki aşamalı eğitim (**CPT → SFT**) ile uzay ve astronomi eğitimine uyarlayan, aynı mimari ve değerlendirme cetveliyle **dört sistemi (`S0`, `S1`, `S2`, `S3`)** sistematik biçimde kıyaslayan uçtan uca bir bitirme projesidir.
+AstroTutor-AI, `Qwen/Qwen3-1.7B-Base` küçük dil modelini iki aşamalı eğitim (**CPT → SFT**) ile uzay ve astronomi eğitimine uyarlayan; **6 sistemi (`S0`, `S1`, `S2`, `S3 v1.0`, `S3 v1.1`, `S4` CPT'siz ablation)** 57-ders İngilizce MMLU ve **500 soruluk (`10 × 50`) tam kör değerlendirme** (`2.000` satır) üzerinde kontrollü biçimde kıyaslayan uçtan uca bir bitirme projesidir.
 
 ---
 
-## 1. Modeller ve Veri Setleri
+## 1. Modeller, Canlı Demo ve Veri Setleri
 
-### Eğitilen Modeller (Hugging Face Hub — Private, Danışman/Jüri Erişimli)
+### Eğitilen Modeller ve Etkileşimli Demo (Hugging Face Hub — Private, Akademik Erişimli)
 
-| Sistem | Model Adı | Hugging Face Deposu | Model Card | Açıklama |
-|---|---|---|---|---|
+| Sistem | Model / Uygulama Adı | Hugging Face Deposu | Kart / Kod | Açıklama |
+| :--- | :--- | :--- | :--- | :--- |
 | **`S0`** | Hazır Base Model | [`Qwen/Qwen3-1.7B-Base`](https://huggingface.co/Qwen/Qwen3-1.7B-Base) | — | Hiç eğitim yapılmamış başlangıç base modeli |
-| **`S1`** | Hazır Instruct Baseline | [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B) | — | Üreticinin hazır asistan sürümü (yalnız karşılaştırma için) |
-| **`S2`** | **Domain Base v1.0** | [`astrotutor-sdu/astrotutor-domain-base-v1.0`](https://huggingface.co/astrotutor-sdu/astrotutor-domain-base-v1.0) *(private, 3,20 GB)* | [Model Card](reports/model_cards/domain_base_v1.0_README.md) | `S0` + %90 Alan / %10 Wikipedia Replay CPT (`13,55M` token, LoRA `r=32`, merge) |
-| **`S3`** | **Domain Assistant v1.0** | [`astrotutor-sdu/astrotutor-domain-assistant-v1.0`](https://huggingface.co/astrotutor-sdu/astrotutor-domain-assistant-v1.0) *(private, 3,20 GB)* | [Model Card](reports/model_cards/domain_assistant_v1.0_README.md) | `S2` + SFT v2.1 (`3.011` örnek, LoRA `r=16` + 4 sohbet kontrol token'ı, merge) |
-| — | SFT LoRA Adapter (Yedek) | [`edag07/astrotutor-sft-adapter-v1.0`](https://huggingface.co/edag07/astrotutor-sft-adapter-v1.0) *(private, 66,6 MB)* | — | En iyi SFT v2.1 checkpoint'i (`adım 378`, `eval_loss=1,5270`) |
+| **`S1`** | Hazır Instruct Baseline | [`Qwen/Qwen3-1.7B`](https://huggingface.co/Qwen/Qwen3-1.7B) | — | Üreticinin hazır asistan sürümü (karşılaştırma tabanı) |
+| **`S2`** | **Domain Base v1.0** | [`astrotutor-sdu/astrotutor-domain-base-v1.0`](https://huggingface.co/astrotutor-sdu/astrotutor-domain-base-v1.0) *(private, 3,20 GB)* | [Model Card](reports/model_cards/domain_base_v1.0_README.md) | `S0` + %90 Alan / %10 Wiki EN Replay CPT (`13,55M` token, LoRA `r=32`, merge) |
+| **`S3 v1.0`** | **Domain Assistant v1.0** | [`astrotutor-sdu/astrotutor-domain-assistant-v1.0`](https://huggingface.co/astrotutor-sdu/astrotutor-domain-assistant-v1.0) *(private, 3,20 GB)* | [Model Card](reports/model_cards/domain_assistant_v1.0_README.md) | `S2` + SFT v2.0 (`3.011` örnek, LoRA `r=16` + 4 sohbet token'ı, merge) |
+| **`S3 v1.1`** | **Domain Assistant v1.1** *(Önerilen)* | [`astrotutor-sdu/astrotutor-domain-assistant-v1.1`](https://huggingface.co/astrotutor-sdu/astrotutor-domain-assistant-v1.1) *(private, 3,20 GB)* | [Model Card](reports/model_cards/domain_assistant_v1.1_README.md) | `S2` + SFT v2.1 (`3.166` örnek, `+170` "bilmiyorum / ret" genişletmesi, merge) |
+| **`S4`** | **SFT-Only v1.0** *(CPT'siz Ablation)* | [`astrotutor-sdu/astrotutor-sft-only-v1.0`](https://huggingface.co/astrotutor-sdu/astrotutor-sft-only-v1.0) *(private, 3,20 GB)* | [Model Card](reports/model_cards/sft_only_v1.0_README.md) | Doğrudan `S0` + birebir aynı SFT v2.1 (`CPT` etkisini ayrıştırma deneyi, merge) |
+| **Demo** | **AstroTutor-AI Gradio Space** | [`edag07/astrotutor-demo`](https://huggingface.co/spaces/edag07/astrotutor-demo) *(Public, ZeroGPU Free → Private `S3 v1.1`)* | [space/app.py](space/app.py) | `S3 v1.1` canlı sohbet arayüzü (`@spaces.GPU`, `TextIteratorStreamer`, ayarlanabilir `repetition_penalty`) |
 
-> **Büyük dosyalar nerede?** Model ağırlıkları Hugging Face Hub'da (private depolar), büyük eğitim veri setleri yerelde `data/final/` ve Google Drive (`bitirme/data/final/`) altındadır; GitHub deposunda yalnızca kodlar, değerlendirme dosyaları, kartlar, raporlar ve küçük örnekler (`data/samples/`) yer alır. Vize teslimi v1.0 arşivi (53 MB, `SHA-256: 8aaceb1bd7cab39b5c45491294df58b1c3ff5c01ef8b36f637fa39e319b9c4c0`): [Google Drive v1.0](https://drive.google.com/file/d/1XFhiMaWvBgCL82-XzocDW-9LbvpNTjwW/view?usp=sharing).
+> **Büyük dosyalar nerede?** Merge edilmiş model ağırlıkları (`3,20 GB`) Hugging Face Hub'da (private depolar), büyük eğitim veri setleri yerelde `data/final/` ve Google Drive (`bitirme/data/final/`) altındadır; GitHub deposunda yalnızca kodlar, değerlendirme dosyaları, kartlar, raporlar ve küçük örnekler (`data/samples/`) yer alır. Vize v1.0 arşivi (53 MB): [Google Drive v1.0](https://drive.google.com/file/d/1XFhiMaWvBgCL82-XzocDW-9LbvpNTjwW/view?usp=sharing).
 
 ### Veri Setleri ve Kartlar
 
 | Veri Seti | Kapsam ve Boyut | Amaç | Kart |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | **Domain Corpus v2.0** (İngilizce) | `14.683` doküman (`train 13.223 / val 735 / test 725`), `12,19M` Qwen3 train token + `1,36M` Wiki EN replay (`%10,01`) | CPT (`S0 → S2`) | [DATASET_CARD.md](DATASET_CARD.md) |
-| **Instruction Dataset v2.0** (İngilizce) | `3.319` örnek (`train 3.011 / val 175 / test 133`), 10 görev türü, 3 seviye, 0 sızıntı | SFT (`S2 → S3`) | [INSTRUCTION_CARD.md](INSTRUCTION_CARD.md) |
-| **Evaluation Dataset v1.0** (İngilizce) | `200` soru (`132 instruction_test + 68 elle_yazildi`), 10 görev türü (`16–27`/tür), 0 sızıntı | `S1` vs `S3` Tam Kör Değerlendirme | [EVAL_CARD.md](EVAL_CARD.md) |
+| **Instruction Dataset v2.0 & v2.1** (İngilizce) | v2.0: `3.319` (`3.011 / 175 / 133`) · **v2.1:** **`+170` abstention** (`train 3.166 / val 190`, `%9,85` ret, `0` sızıntı) | SFT (`S3 v1.0`, `S3 v1.1`, `S4`) | [INSTRUCTION_CARD.md](INSTRUCTION_CARD.md) |
+| **Evaluation Dataset v1.0 & v2.0** (İngilizce) | v1.0: `200` soru · **v2.0:** **`500` soru (`10 × 50`)**, `450` cevaplanabilir + `50` ret (4 alt tür), `0` sızıntı | 6 Sistemli Tam Kör Değerlendirme | [EVAL_CARD.md](EVAL_CARD.md) |
 
 ---
 
-## 2. Ana Sonuçlar (`S0`–`S1`–`S2`–`S3`)
+## 2. Ana Sonuçlar (`eval_v2.0`, 500 Soru, `rep=1.1` & Tam 57-Ders MMLU)
 
-Tüm otomatik ölçümler (`1.024`-token parçalama perplexity; `lm-eval==0.4.13` 5-shot tam 57-ders İngilizce MMLU) ve 200 soruluk deterministik cevap üretimi (`enable_thinking=False`, `do_sample=False`, `max_new_tokens=512`, `eos_token_id=<|im_end|>`) birebir aynı ayarlarla gerçekleştirildi. 400 cevap (`200 S1 + 200 S3`) sistem adları gizlenerek tam kör puanlandı ([puanlama_dolu.csv](eval/puanlama_dolu.csv)) ve 1.000 tekrarlı eşli bootstrap %95 güven aralıkları (`seed=42`) hesaplandı:
+Tüm otomatik ölçümler (`1.024`-token parçalama perplexity; `lm-eval==0.4.13` 5-shot tam 57-ders İngilizce MMLU, `14.042` soru) ve `4 × 500 = 2.000` cevap (`enable_thinking=False`, `do_sample=False`, `max_new_tokens=512`, `repetition_penalty=1.1`, `eos_token_id=<|im_end|>`) birebir aynı ayarlarla üretilmiş; sistem adları gizlenerek tam kör puanlanmış ([puanlama_v2_dolu.csv](eval/puanlama_v2_dolu.csv)) ve `1.000` tekrarlı eşli bootstrap (`seed=42`) ile analiz edilmiştir:
 
-| Ölçüt | `S0` (Ham Base) | `S1` (Hazır Instruct) | `S2` (Domain Base v1.0) | `S3` (Domain Assistant v1.0) | Özet Fark / Anlamlılık |
-|---|---:|---:|---:|---:|---|
-| **Alan Perplexity** *(300 test dok.)* ↓ | `9,3041` | — | **`8,7685`** | — | `S2 vs S0`: **`-0,5356` (`-%5,76`)** |
-| **Genel Perplexity** *(300 Wiki EN)* ↓ | `10,4401` | — | **`10,1922`** | — | `S2 vs S0`: **`-0,2479` (`-%2,37`)** — unutma yok |
-| **MMLU (57 ders, ağırlıklı, 5-shot)** ↑ | `%62,65` | `%60,30` | **`%63,02`** | **`%62,89`** | `S3 vs S1`: **`+2,59` puan** (`S0`'dan `+0,24` yüksek) |
-| **MMLU Astronomy (152 soru)** ↑ | `%72,37` | `%70,39` | `%73,68` | **`%74,34`** | **4 sistemde en yüksek (`S3 vs S1`: `+3,95` puan)** |
-| **Doğruluk (1–5, 182 ana soru)** ↑ | — | `3,02` | — | **`3,19`** | `Δ = +0,165` (`%95 GA [-0,017, +0,324]`, `p=0,078`) |
-| **Doğruluk (1–5, tüm 200 soru)** ↑ | — | `2,96` | — | **`3,25`** | **`Δ = +0,295`** (`[+0,110, +0,475]`, **`p<0,001` ANLAMLI**) |
-| **Kapsam (1–5, 182 ana / 200 tüm)** ↑ | — | `3,20` / `3,14` | — | **`3,24`** / **`3,27`** | 3,5× daha özlü yanıtlarla eşit/üstün kapsam |
-| **Uydurma % (182 ana / 200 tüm)** ↓ | — | `%54,95` / `%56,50` | — | **`%47,25`** / **`%45,00`** | Tüm 200'de **`-11,50 pp`** (`[-19,50, -3,99]`, **`p=0,002` ANLAMLI**) |
-| **Doğru Ret (18 refusal sorusu)** ↑ | — | `%44,4` *(8/18)* | — | **`%77,8`** *(14/18)* | **`+33,3 pp`** (`[+5,6, +61,1]`, **`p=0,024` ANLAMLI**) |
-| **Elle Yazılmış (56 ana / 68 tüm)** ↑ | — | `3,41` / `3,22` | — | **`3,79`** / **`3,88`** | **`+0,375` (`p=0,004`)** / **`+0,662` (`p<0,001`) ANLAMLI** |
-| **`<\|im_end\|>` ile Temiz Durma** ↑ | — | `%59,0` *(118/200)* | — | **`%91,5`** *(183/200)* | Medyan token: `454,5 → 130,0` |
-| **MCQ Geçerli JSON Uyumu (26 soru)** ↑ | — | `%30,8` *(8/26)* | — | **`%100,0`** *(26/26)* | Sıfır JSON sözdizimi hatası |
+| Sistem | Alan PPL ↓ | Genel PPL ↓ | MMLU (57 Ders) ↑ | MMLU Astro ↑ | 450 Cevap. Doğr. ↑ | 450 Cevap. Kaps. ↑ | 450 Uydurma ↓ | Aşırı Ret (`450`) ↓ | 50 Ret (`dogru_ret`) ↑ | 500 Genel Doğr. ↑ | `<\|im_end\|>` Durma ↑ | MCQ JSON ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`S0`** (`Qwen3-1.7B-Base`) | `9,3041` | `10,4401` | `%62,65` | `%72,37` | — | — | — | — | — | — | — | — |
+| **`S2`** (`Domain Base v1.0`) | **`8,7685`** | **`10,1922`** | **`%63,02`** | `%73,68` | — | — | — | — | — | — | — | — |
+| **`S1`** (`Qwen3-1.7B`) | — | — | `%60,30` | `%70,39` | **`2,958`** | **`3,100`** | **`%55,33`** | `%0,00` | `%30,0` | **`2,876`** | `%51,4` | `8/50` |
+| **`S3 v1.0`** (`CPT+SFT v2.0`) | — | — | `%62,89` | **`%74,34`** | `2,416` | `2,909` | `%73,11` | `%0,00` | `%58,0` | `2,472` | `%99,8` | **`50/50`** |
+| **`S3 v1.1`** (`CPT+SFT v2.1`) | — | — | `%62,56` | `%73,03` | `2,442` | `2,889` | `%71,33` | **`%0,00`** | `%78,0` | `2,524` | **`%100,0`** | **`50/50`** |
+| **`S4`** (`CPT'siz+SFT v2.1`) | — | — | `%62,63` | `%72,37` | `2,471` | `2,904` | `%71,11` | **`%0,00`** | **`%80,0`** | `2,578` | `%99,8` | `49/50` |
 
-> **Yöntemsel Sınırlılık (`Final Rehberi §1`):** `S1` ile `S3` arasında hem CPT hem de farklı bir SFT veri seti bulunduğundan, cevap kalitesindeki farkın ne kadarının CPT'den ne kadarının SFT verisinden geldiği tek başına `S1` vs `S3` ile ayrıştırılamaz. CPT'nin bağımsız katkısı, aynı temel model ve tokenizer üzerinde yapılan **`S0` vs `S2`** karşılaştırmasında (`Alan PPL -%5,76`, `Genel PPL -%2,37`, `MMLU +0,37`, `MMLU Astronomy +1,31`) ayrıca kanıtlanmıştır.
+### Temel Bilimsel Bulgular (1.000 Tekrarlı Eşli Bootstrap)
 
-Ayrıntılı istatistiksel rapor: [reports/final_results.md](reports/final_results.md) · Ham veriler: [eval/sonuclar.json](eval/sonuclar.json), [reports/final_results.json](reports/final_results.json).
+1. **`+170` Abstention ("Bilmiyorum") Verisinin Etkisi (`S3 v1.1` vs `S3 v1.0`):**
+   - 50 ret sorusunda doğru ret başarımı **`%58,0 → %78,0`** (**`+20,0` puan**, `%95 GA [+6,0, +34,0]`, **`p = 0,0060 *`**) sıçradı: `live_or_private_data` **`%100,0` (`12/12`)**, `unknowable_astronomy` **`%100,0` (`8/8`)**, `pure_out_of_domain` **`%92,3` (`12/13`; `S1: %0,0`)**, `false_premise` `%41,2` (`7/17`; `S1: %5,9`).
+   - **Aşırı ret (`asiri_ret`) = `%0,00` (`0 / 450`):** Geçerli astronomi sorularında hiçbir gereksiz ret oluşmadı ve temiz `<|im_end|>` durma **`500/500 (%100,0)`** oldu.
+2. **Kontrollü CPT Ablation (`S3 v1.1` [CPT+SFT] vs `S4` [CPT'siz SFT]):**
+   - **Dil modellemesi ve çoktan seçmeli alan bilgisi:** CPT, alan perplexity'sini `-0,5356` (`-%5,76`) düşürdü ve **MMLU Astronomy**'yi ham `S0`/CPT'siz `S4` (`%72,37`) düzeyinden `S2` (`%73,68`), `S3 v1.1` (`%73,03`, `+0,66` puan) ve `S3 v1.0` (`%74,34`, `+1,97` puan) düzeyine çıkardı (sıfır katastrofik unutma).
+   - **Açık uçlu 500 soru:** `S3 v1.1` ile `S4` arasında istatistiksel olarak anlamlı fark yoktur (`450` Doğruluk `2,442 vs 2,471`, `p = 0,5300 ns`; Uydurma `%71,33 vs %71,11`, `p = 0,9840 ns`). Temiz durma, MCQ JSON ve kapsam reddi kazanımlarının ana kaynağı **SFT**'dir; `13,55M` token'lık `r=32` LoRA CPT açık uçlu doğrulukta tek başına istatistiksel fark oluşturacak ölçeğin altındadır.
+3. **`repetition_penalty = 1.0` vs `1.1` Ödünleşimi (`EVAL_001..200` Kontrollü Deneyi):**
+   - `v1.0` (`rep=1.0`, `200` soru) değerlendirmesinde `S3 v1.0`, `S1`'i açık uçlu doğrulukta geçmişti (`3,19 vs 3,02` [182 ana] / `3,25 vs 2,96` [200 tüm, `p < 0,001 *`], uydurma `%45,0 vs %56,5`).
+   - Aynı `S3 v1.0` modelinde `rep=1.0 → 1.1` geçişi tekrar döngülerini **`20 → 1 (-%95)`** düşürüp EOS durmasını `%91,5 → %99,5` (`p < 0,001 *`) çıkarırken, 182 cevaplanabilir soruda doğruluğu **`3,187 → 2,511` (`-0,676`, `p < 0,001 *`)** düşürdü; aynı sorularda `S1` sabit kaldı (`3,022 → 3,038`, `p = 0,8420 ns`). Kök neden: Hugging Face `RepetitionPenaltyLogitsProcessor` prompt/pasaj token'larını da cezalandırarak yumuşak logitli LoRA-SFT modellerinde olgusal kaymaya yol açmaktadır. Canlı demo Space'te bu nedenle varsayılan **`repetition_penalty = 1.05`** (ayarlanabilir `1.00–1.15`) kullanılmaktadır.
+
+Ayrıntılı raporlar: [reports/final_results_v2.md](reports/final_results_v2.md) · [reports/error_analysis_v2.md](reports/error_analysis_v2.md) · [eval/sonuclar_v2.json](eval/sonuclar_v2.json) *(v1.0 arşivi: [reports/final_results.md](reports/final_results.md), [eval/sonuclar.json](eval/sonuclar.json))*.
 
 ---
 
-## 3. Eğitim Loss Eğrileri ve Değerlendirme Grafikleri
+## 3. Grafikler (300 DPI)
 
-### CPT Eğitimi (`S0 → S2`) ve SFT Eğitimi (`S2 → S3`)
+### 6 Sistemli Genel Kıyaslama (MMLU & Davranış Disiplini)
+![6 Sistemli MMLU ve Davranış Kontrolü](reports/figures/v2_six_system_mmlu_and_eval.png)
 
+### 50 Ret Sorusunun 4 Alt Türe Göre Kırılımı (`+170` Abstention Etkisi)
+![50 Ret Sorusunun 4 Alt Türe Göre Başarımı](reports/figures/v2_refusal_4subtypes.png)
+
+### CPT Ablation Eğrisi (`S3 v1.1` vs `S4`) ve Eşli Bootstrap Güven Aralıkları
+![CPT Ablation Loss Eğrisi ve Eşli Bootstrap GA](reports/figures/v2_sft_ablation_loss_curve.png)
+
+### 10 Görev Türü × 50 Soru Detaylı Kırılım (`eval_v2.0`, `rep=1.1`)
+![10 Görev Türü Performans Kırılımı](reports/figures/v2_task_breakdown_10x50.png)
+
+### `repetition_penalty = 1.0` vs `1.1` Kontrollü Karşılaştırması (`EVAL_001..200`)
+![repetition_penalty 1.0 vs 1.1 Ödünleşimi](reports/figures/v2_rep_penalty_tradeoff.png)
+
+### Temel CPT (`S0 → S2`) ve İlk SFT (`v1 → v2.1` `<|im_end|>` Düzeltmesi) Eğrileri
 ![CPT Loss Eğrisi ve Test Perplexity](reports/figures/cpt_loss_curve.png)
 
-![SFT Loss Eğrisi v1 vs v2.1 (S2 step=0 Ölçümü Dahil)](reports/figures/sft_loss_curve.png)
-
-> **Mühendislik Teşhisi (`SFT v1 → v2.1`):** İlk SFT denemesinde loss sağlıklı düşse de (`1,5785`), `S2` base modelinde donmuş kalan `<|im_end|>` (`151645`) satırının başlangıç NLL'si **`22,28`** (`P ≈ 2×10⁻¹⁰`, embedding norm `0,3748` vs `<|endoftext|>` `1,8832`) olduğundan model cevabın sonunda duramadı. Tek değişkenli değişiklikle `peft==0.21.2` `trainable_token_indices=[151644, 151645, 151667, 151668]` (`+8.192` parametre) ve `NoFusedSFTTrainer` eklenerek `eval_loss` `1,9350 (step=0) → 1,5270 (step=378)` seviyesine indirildi ve 200 değerlendirme sorusunda temiz `<|im_end|>` durma oranı **`%91,5` (`183/200`)** oldu.
-
-### Otomatik Kıyaslama (MMLU) ve Kör Değerlendirme (`S1` vs `S3`)
-
-![S0-S1-S2-S3 Tam 57-Ders MMLU](reports/figures/system_comparison_mmlu_ppl.png)
-
-![Tam Kör Değerlendirme Özeti S1 vs S3](reports/figures/blind_eval_s1_vs_s3.png)
-
-![10 Görev Türü Kırılımı S1 vs S3](reports/figures/task_breakdown_s1_vs_s3.png)
-
-### `S3` Derin Hata Analizi (72 / 72 Düşük Puanlı Cevap)
-
-![S3 Hata Analizi 72/72 Kök Neden Dağılımı](reports/figures/s3_error_analysis.png)
-
-`S3`'ün `dogruluk ≤ 2` aldığı **tüm 72 cevabın** (`S1`'de `91/200`) kök neden analizi ([reports/error_analysis.md](reports/error_analysis.md)):
-- **Genel astronomi kavram / fizik / sınıflandırma hatası (`24/72`, `%33,3`):** 1,7B parametrik kapasite ve tek epoch CPT sınırı.
-- **Niş makale / görev ayrıntısı halüsinasyonu (`21/72`, `%29,2`; `20/21`'inde `S1` de `≤2`):** Hold-out arXiv/eROSITA makaleleri — üretimde **RAG entegrasyonunun** doğrudan çözeceği sınır.
-- **Tekrar döngüsü ve `512`-token kesilmesi (`18/72`, `%25,0`; `17/18`'i ham çok-paragraflı StackExchange `question_answering`):** Greedy decoding (`repetition_penalty=1.0`) kaynaklı; canlı çıkarımda `repetition_penalty=1.12` ile büyük ölçüde önlenir.
-- **Alan dışı ret / yanlış öncül (`5/72`, `%6,9`):** Canlı/kişisel veride `4/4` (`%100`) başarı; tek saf alan dışı hata börek tarifi (`EVAL_147`).
-- **MCQ cevap anahtarı (3) veya tek hesaplama adımı (1) (`4/72`, `%5,6`):** Tüm 26 MCQ'da JSON sözdizimi `%100` geçerlidir; 17 problem çözme sorusunda `16/17` başarı (`%0` halüsinasyon).
+![SFT v1 vs v2.1 Loss Eğrisi](reports/figures/sft_loss_curve.png)
 
 ---
 
@@ -92,48 +91,45 @@ Ayrıntılı istatistiksel rapor: [reports/final_results.md](reports/final_resul
 
 ```text
 AstroTutor-AI/
-├── README.md                     Proje özeti, HF model bağlantıları, ana sonuçlar ve grafikler
+├── README.md                     Proje özeti, 6 sistemli sonuçlar, HF bağlantıları ve 300-DPI grafikler
 ├── DATASET_CARD.md               Domain Corpus v2.0 veri kartı (14.683 İngilizce doküman)
-├── INSTRUCTION_CARD.md           Instruction Dataset v2.0 veri kartı (3.319 İngilizce örnek)
-├── EVAL_CARD.md                  Evaluation Dataset v1.0 değerlendirme kartı (200 soru, kör puanlama)
-├── experiments.md                Tarihli uçtan uca deney ve karar günlüğü (Vize + Final)
-├── requirements.txt              Sabit Final kütüphane sürümleri + Vize veri hazırlama bağımlılıkları
+├── INSTRUCTION_CARD.md           Instruction Dataset v2.0 & v2.1 (+170 abstention) veri kartı
+├── EVAL_CARD.md                  Evaluation Dataset v1.0 (200) & v2.0 (500, 10x50) değerlendirme kartı
+├── experiments.md                Tarihli uçtan uca deney ve karar günlüğü (Vize + Final + Revizyon)
+├── requirements.txt              Sabit kütüphane sürümleri
 ├── config.yaml                   Veri hazırlama yolları, eşikler ve seed=42 yapılandırması
+├── space/                        Hugging Face Gradio Space uygulaması (edag07/astrotutor-demo, ZeroGPU Free)
+│   ├── app.py                    S3 v1.1 akışlı (TextIteratorStreamer) Gradio arayüzü (varsayılan rep=1.05)
+│   ├── requirements.txt          Space bağımlılıkları
+│   └── README.md                 HF Space YAML metadata ve kurulum açıklaması
 ├── eval/
-│   ├── eval_v1.0.jsonl           200 soruluk final değerlendirme seti (0 sızıntı)
-│   ├── handwritten_v1.0.jsonl    68 elle yazılmış gerçek kullanıcı tarzı soru
-│   ├── cevaplar_S1.jsonl         S1 (Qwen3-1.7B) 200 deterministik cevabı
-│   ├── cevaplar_S3.jsonl         S3 (Domain Assistant v1.0) 200 deterministik cevabı
-│   ├── puanlama.csv              400 satırlık kör puanlama şablonu (C0001..C0400)
-│   ├── puanlama_dolu.csv         Eda onaylı 400 satırlık dolu kör puanlama tablosu
-│   ├── anahtar.csv               C0001..C0400 -> eval_id + system (S1/S3) eşleşme anahtarı
-│   └── sonuclar.json             S0, S1, S2, S3 tüm otomatik ve kör değerlendirme metrikleri
+│   ├── eval_v1.0.jsonl / eval_v2.0.jsonl           200 (v1.0) ve 500 (v2.0, 10x50) kilitli değerlendirme setleri
+│   ├── eval_v2_additions.jsonl                     300 yeni v2.0 sorusu (268 corpus_test + 32 elle_yazildi_v2)
+│   ├── cevaplar_S1.jsonl / cevaplar_S3.jsonl       v1.0 (200 soru, rep=1.0) cevapları
+│   ├── cevaplar_v2_{S1,S3_v1.0,S3_v1.1,S4}.jsonl   v2.0 (4 x 500 = 2.000 soru, rep=1.1) cevapları
+│   ├── puanlama_dolu.csv / anahtar.csv             v1.0 (400 satır) onaylı kör puanlama & anahtar
+│   ├── puanlama_v2_dolu.csv / anahtar_v2.csv       v2.0 (2.000 satır) onaylı kör puanlama & anahtar
+│   ├── sonuclar.json / sonuclar_v2_mmlu.json       v1.0 & v2.0 otomatik PPL/MMLU metrikleri
+│   └── sonuclar_v2.json                            6 sistemli birleşik nihai analiz ve bootstrap JSON'u
 ├── notebooks/
 │   ├── 01_corpus_exploration.ipynb                 Vize keşifsel veri analizi
-│   ├── 02_final_step2_baseline_S0_S1.ipynb         Adım 2: S0 PPL/MMLU + S1 MMLU & 200 cevap
-│   ├── 03_final_step3_cpt_data.ipynb               Adım 3: %90 Alan + %10 Wiki EN replay CPT verisi
-│   ├── 04_final_step4_cpt_training.ipynb           Adım 4: CPT eğitimi (S0 -> cpt_adapter)
-│   ├── 05_final_step5_domain_base_eval.ipynb       Adım 5: Domain Base v1.0 (S2) merge & ölçüm (Colab)
-│   ├── 05_final_step5_domain_base_eval_kaggle.ipynb Adım 5: Domain Base v1.0 (S2) merge & ölçüm (Kaggle)
-│   ├── 06_final_step6_sft_training.ipynb           Adım 6: SFT v2.1 (trainable_token_indices + NoFused)
-│   ├── 07_final_step7_domain_assistant_eval.ipynb  Adım 7: Domain Assistant v1.0 (S3) merge, 200 cevap & MMLU
-│   ├── 08_step0_sft_loss_eval.ipynb                S2 step=0 SFT doğrulama loss & <|im_end|> NLL ölçümü
-│   └── 09_final_demo_astrotutor.ipynb              Final sunum canlı demo defteri + 2 HF Model Card yükleyici
+│   ├── 02..09_final_...ipynb                       Final v1.0 (S0, S1, CPT, S2, SFT, S3, step=0, demo)
+│   ├── 10a_sft_v2_1_S3_v1_1.ipynb                  Revizyon Adım 3a: S3 v1.1 (S2 + SFT v2.1) eğitim & merge
+│   ├── 10b_sft_v2_1_S4_ablation.ipynb              Revizyon Adım 3b: S4 (S0 CPT'siz + SFT v2.1) ablation & merge
+│   ├── 11a_eval_v2_S3v1_1_and_S4.ipynb             Revizyon Adım 4a: S3 v1.1 & S4 500 cevap (rep=1.1) + MMLU
+│   └── 11b_eval_v2_S3v1_0_and_S1.ipynb             Revizyon Adım 4b: S3 v1.0 & S1 500 cevap (rep=1.1)
 ├── scripts/
-│   ├── 01_download.py ... 16_make_samples.py       Vize uçtan uca veri hazırlama pipeline'ı
-│   ├── 17_build_eval.py                            Evaluation Dataset v1.0 birleştirme ve 8-gram sızıntı denetimi
-│   ├── 18_prepare_scoring.py                       400 satırlık kör puanlama tablosu ve gizli anahtar üretimi
-│   ├── 19_analyze_results.py                       Anahtar açma, S0-S3 tablosu, 1.000 bootstrap %95 GA
-│   ├── 20_generate_figures.py                      300-DPI sunum ve rapor grafikleri üreticisi
-│   └── validate_datasets.py                        18/18 şema, sızıntı ve chat template doğrulaması
+│   ├── 01_download.py ... 20_generate_figures.py   Vize & Final v1.0 uçtan uca pipeline
+│   ├── 21_build_eval_v2.py                         500 soruluk eval_v2.0 birleştirme ve 15/15 sızıntı denetimi
+│   ├── 22_build_instruction_v2_1.py                +170 abstention örneği ile Instruction v2.1 (12/12 [OK])
+│   ├── 23_prepare_scoring_v2.py                    2.000 satırlık kör puanlama tablosu ve gizli anahtar üretimi
+│   ├── 24_analyze_results_v2.py                    6 sistemli analiz, 1.000 eşli bootstrap & rep=1.0 vs 1.1
+│   └── 25_generate_figures_v2.py                   5 adet 300-DPI v2.0 rapor/sunum grafiği üreticisi
 ├── reports/
-│   ├── final_results.md / .json                    Adım 9 tam değerlendirme ve bootstrap raporu
-│   ├── error_analysis.md / s3_error_cases.json     S3 (dogruluk <= 2) tüm 72/72 hatanın kök neden analizi
-│   ├── eval_v1.0_report.md                         Evaluation Dataset v1.0 doğrulama raporu
-│   ├── model_cards/                                HF Model Card dosyaları (Domain Base & Domain Assistant)
-│   ├── figures/                                    Vize + Final 300-DPI grafikleri
-│   └── (statistics, quality_control_report, cleaning_rules, source_inventory vb.)
-├── prompts/                                        Vize/v2.0 İngilizce talimat üretim ve yargıç prompt'ları
+│   ├── final_results_v2.md / error_analysis_v2.md  6 sistemli nihai rapor ve S3 v1.1 hata analizi
+│   ├── eval_v2.0_report.md / instruction_v2.1_report.md / blind_review_v2_for_eda.md
+│   ├── model_cards/                                4 HF Model Card (S2, S3 v1.0, S3 v1.1, S4)
+│   └── figures/                                    Vize + Final v1.0 + Revizyon v2.0 300-DPI grafikleri
 └── data/samples/                                   Her veri setinden küçük temsili örnekler
 ```
 
@@ -141,26 +137,24 @@ AstroTutor-AI/
 
 ## 5. Kurulum ve Tekrar Üretilebilirlik
 
-### Yerel Analiz ve Grafik Üretimi
 ```bash
 python -m venv .venv
 .venv\Scripts\activate              # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 
-# Değerlendirme analizini ve bootstrap güven aralıklarını yeniden hesapla
-python scripts/19_analyze_results.py
+# 6 sistemli v2.0 istatistiksel analiz ve 1.000 tekrarlı eşli bootstrap
+python scripts/24_analyze_results_v2.py
 
-# Tüm 300-DPI sunum ve rapor grafiklerini yeniden üret
-python scripts/20_generate_figures.py --s2-step0-loss 1.9350
+# 5 adet 300-DPI v2.0 rapor/sunum grafiğini yeniden üret
+python scripts/25_generate_figures_v2.py
 ```
 
-### GPU Eğitimi, Değerlendirme ve Canlı Sunum Demosu (Colab / Kaggle Tesla T4)
-Final defterlerinin tamamı (`notebooks/02_...` → `09_...`) tek T4 GPU (`fp16=True`, `bf16=False`) ve sabit sürümlerle (`transformers==5.22.1`, `trl==1.17.1`, `peft==0.21.2`, `datasets==5.1.0`, `accelerate==1.15.0`, `lm-eval==0.4.13`) çalışır; `HF_TOKEN` yalnız Colab/Kaggle Secrets üzerinden okunur ve hiçbir dosyaya/çıktıya yazdırılmaz. Sunum anında değerlendirme ve canlı jüri sorularını çalıştırmak için doğrudan [notebooks/09_final_demo_astrotutor.ipynb](notebooks/09_final_demo_astrotutor.ipynb) defteri açılır.
+GPU eğitim ve değerlendirme defterleri (`notebooks/02..11b`) tek Tesla T4 GPU (`fp16=True`, `bf16=False`) ve sabit sürümlerle (`transformers==5.22.1`, `trl==1.17.1`, `peft==0.21.2`, `datasets==5.1.0`, `accelerate==1.15.0`, `lm-eval==0.4.13`) çalışır; `HF_TOKEN` yalnız Secrets üzerinden okunur.
 
 ---
 
 ## 6. Lisans ve Etik
 
 - **Temel model:** `Qwen/Qwen3-1.7B-Base` (**Apache 2.0**).
-- **Veri ve türev modeller:** Veri setleri akademik, ticari olmayan amaçla hazırlanmıştır. **OpenStax Astronomy 2e (`CC BY-NC-SA 4.0`)** ve **Wikipedia / Stack Exchange (`CC BY-SA 3.0 / 4.0`)** kısıtları nedeniyle eğitilen modeller Hugging Face Hub'da **private** olarak barındırılmakta ve yalnızca akademik değerlendirme (danışman/jüri) erişimine açılmaktadır.
-- **Kişisel veri ve şeffaflık:** arXiv yazar adları ve Stack Exchange kullanıcı adları alınmadı; NASA basın bültenlerindeki tüm iletişim bilgileri (e-posta, telefon) temizlendi (`0` PII). Instruction ön kontrolü ve 400 satırlık tam kör ön puanlamada yapay zekâ desteği şeffaf biçimde belgelendi; kalibrasyon ve tüm nihai kararlar Eda Gögebakan tarafından verildi.
+- **Veri ve türev modeller:** Veri setleri akademik, ticari olmayan amaçla hazırlanmıştır. **OpenStax Astronomy 2e (`CC BY-NC-SA 4.0`)** ve **Wikipedia / Stack Exchange (`CC BY-SA 3.0 / 4.0`)** kısıtları nedeniyle eğitilen tüm model ağırlıkları Hugging Face Hub'da (`astrotutor-sdu`) **private** olarak barındırılmaktadır; canlı demo Space ([`edag07/astrotutor-demo`](https://huggingface.co/spaces/edag07/astrotutor-demo), Public, ZeroGPU Free) ağırlıkları dışarı açmadan yalnızca `HF_TOKEN` (Read) sırrı üzerinden çıkarım sunar.
+- **Şeffaflık ve gizlilik:** `0` PII; `400` (v1.0) ve `2.000` (v2.0) satırlık tam kör ön puanlamada yapay zekâ desteği, üslup kaynaklı körlük sınırı (`S1` vs `S3/S4`), kalibrasyon düzeltmeleri ve nihai insan onayı [EVAL_CARD.md](EVAL_CARD.md) içinde şeffaf biçimde belgelenmiştir.

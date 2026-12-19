@@ -1,0 +1,34 @@
+{
+  "S3_v1.1": {
+    "model": "astrotutor-sdu/astrotutor-domain-assistant-v1.1",
+    "weighted_acc_pct": 62.56,
+    "macro_acc_pct": 64.88,
+    "astronomy_pct": 73.03,
+    "groups_pct": {
+      "mmlu_stem": 61.08,
+      "mmlu_humanities": 54.09,
+      "mmlu_social_sciences": 72.7,
+      "mmlu_other": 66.82
+    },
+    "n_subjects": 57,
+    "total_questions": 14042,
+    "num_fewshot": 5,
+    "batch_size": 1
+  },
+  "S4": {
+    "model": "astrotutor-sdu/astrotutor-sft-only-v1.0",
+    "weighted_acc_pct": 62.63,
+    "macro_acc_pct": 64.99,
+    "astronomy_pct": 72.37,
+    "groups_pct": {
+      "mmlu_stem": 61.4,
+      "mmlu_humanities": 53.99,
+      "mmlu_social_sciences": 73.03,
+      "mmlu_other": 66.69
+    },
+    "n_subjects": 57,
+    "total_questions": 14042,
+    "num_fewshot": 5,
+    "batch_size": 1
+  }
+}

@@ -87,7 +87,21 @@ Doküman ve kapsam dışı örnekler sentetiktir ve kaynak dokümanlardaki bilgi
 
 ## Sürüm geçmişi
 - v1.0 (24–26.10.2026): Vize teslimi Türkçe Instruction Dataset (3.388 örnek, Git etiketi `v1.0`, arşiv: `reports/archive_v1.0/`).
-- v2.0 (Kasım 2026): Tamamen **İngilizce** yeniden üretim; yalnız Flash modelleri (lite kapalı), orijinal İngilizce Stack Exchange soru-cevapları (Gemini'siz, seviye yargıçtan), 60 yanlış öncüllü astronomi sorusu (`misconceptions.json`), Final SFT 1.024 token sınırı (`too_long_for_training`), genişletilmiş kural denetimi ve tam kapsamlı karma LLM yargıç (`DOC`/`REF` 3'lü toplu, `SE` tekli).
+- v2.0 (Kasım 2026): Tamamen **İngilizce** yeniden üretim (`3.319` örnek: `train 3.011 / val 175 / test 133`); yalnız Flash modelleri (lite kapalı), orijinal İngilizce Stack Exchange soru-cevapları (Gemini'siz, seviye yargıçtan), 60 yanlış öncüllü astronomi sorusu (`misconceptions.json`), Final SFT 1.024 token sınırı (`too_long_for_training`), genişletilmiş kural denetimi ve tam kapsamlı karma LLM yargıç (`DOC`/`REF` 3'lü toplu, `SE` tekli).
+- **v2.1 (12.12.2026 — Abstention / "Bilmiyorum" Genişletmesi):** Mevcut `v2.0` dosyalarına dokunulmadan, halüsinasyonu ve kapsam dışı yanıtlama eğilimini düşürmek için [scripts/22_build_instruction_v2_1.py](scripts/22_build_instruction_v2_1.py) ile **170 yeni İngilizce** *"kaynakta cevabı olmayan / bilmiyorum / alan dışı / yanlış öncül"* örneği eklenerek `data/final/instruction_v2.1/` kümesi oluşturuldu (ayrıntılı rapor: [reports/instruction_v2.1_report.md](reports/instruction_v2.1_report.md)):
+  - **Dosyalar ve SHA-256 Kilitleri:**
+    - `data/final/instruction_v2.1/train.jsonl`: **3.166** örnek (`3.011` v2.0 + `155` yeni; `out_of_scope_refusal`: `157 → 312`, **`%9,85`** — aşırı ret riskini önleyen ~%10 hedef bandında; SHA-256: `198bd8b951e126a89e2941da109cfe99f642880b7b8d98c924cab17758851fd3`).
+    - `data/final/instruction_v2.1/validation.jsonl`: **190** örnek (`175` v2.0 + `15` yeni; 6 alt tür ve 3 seviye dengeli `5 B + 5 I + 5 A`; SHA-256: `7d106b1835abd02c91ebbd1e99e8cbe944ceee5daa1b98fe96db41369806a55c`).
+    - `data/final/instruction_v2.1/abstention_additions_v2.1.jsonl`: **170** yeni örneğin tam bağımsız kaydı.
+  - **Yeni 170 örneğin 6 alt tür kırılımı (`seed=42`, seviye `B=55, I=60, A=55`):**
+    - `passage_not_mentioned`: **60** (`55` train / `5` val) — yalnız corpus `train.jsonl` içinden 60 benzersiz doküman (`0` val/test sızıntısı), metinde yer almayan somut soruya dürüst *"pasajda bu bilgi yok"* cevabı (RAG uyumluluğu).
+    - `unmeasured_or_unknowable_astronomy`: **30** (`28` train / `2` val) — bilimin henüz ölçemediği/bilemediği astronomik ayrıntılar.
+    - `unprovided_paper_or_catalog_detail`: **25** (`23` train / `2` val) — bağlamda verilmeyen niş makale/katalog parametreleri.
+    - `pure_out_of_domain`: **20** (`18` train / `2` val) — yemek tarifi, kod, tıp, hukuk, finans, spor.
+    - `live_or_private_data`: **18** (`16` train / `2` val) — canlı hava durumu/arşiv ve kişisel hesap/sipariş soruları.
+    - `false_premise`: **17** (`15` train / `2` val) — ilk cümlede yanlış öncülü açıkça düzelten yeni astronomi soruları.
+  - **Doğrulama (`12/12 [OK]`):** `0` şema hatası, `0` Türkçe karakter (`%100` İngilizce), kilitli 500 soruluk `eval/eval_v2.0.jsonl` ile **`0` birebir ve `0` 8-gram sızıntı**, `v2.0` ile **`0` 8-gram tekrar**, tüm `3.356` v2.1 örneğinde `Qwen/Qwen3-1.7B` (`enable_thinking=False`) maks uzunluk **`934 ≤ 1.024`** token.
+  - **Kanıtlanmış etki (`eval_v2.0`, 500 soru):** Aynı `S2` tabanı üzerinde `SFT v2.0 → SFT v2.1` geçişi (`S3 v1.0 → S3 v1.1`) 50 ret sorusunda doğru ret oranını **`%58,0 → %78,0` (`+20,0` puan, `p = 0,0060`)** yükseltti ve 450 cevaplanabilir astronomi sorusunda **`%0,00` (`0/450`) aşırı ret** ile sıfır yan etki gösterdi.
 
 ## Lisans
 Her örnek kaynağının lisansını `license` alanında taşır. Stack Exchange örnekleri cevabın tarihine göre CC BY-SA 4.0 (195), CC BY-SA 3.0 (192) taşır (kaynak veri setinde yazar adı bulunmadığından atıf `source_url` ve lisansla yapılır); OpenStax türevleri CC BY-NC-SA 4.0, Wikipedia türevleri CC BY-SA 4.0 koşullarına tabidir. Veri seti akademik ve ticari olmayan amaçla hazırlanmıştır; sentetik örneklerde Google Gemini API kullanım koşulları da geçerlidir.

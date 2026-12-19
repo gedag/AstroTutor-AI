@@ -1361,3 +1361,181 @@ Tam üretim başladıktan sonra yapılan denetimde üç sorun bulundu; döngü d
   güncel `requirements.txt` (Final sabit sürümleri), güncel kök `README.md` ve canlı sunum demo defteri
   (`notebooks/09_final_demo_astrotutor.ipynb`, tek-tık HF Model Card yükleyici dahil) hazırlandı ve `astrotutor-sdu`
   bağlantılarıyla hizalandı; güvenlik taramasında `0` sır/token sızıntısı ve `0` büyük dosya doğrulandı.
+
+## 11.12.2026 — Danışman Revizyonu Adım 1: 500 Soruluk `Evaluation Dataset v2.0` Kilitlendi (10 × 50, 0 Sızıntı)
+
+- **Danışman geri bildirimi (Asım Sinan Yüksel):** (1) Değerlendirme setinin `10 × 50 = 500` soruya çıkarılması,
+  (2) CPT etkisini izole etmek için `S0 + SFT` (`S4`) ablation eğitimi, (3) halüsinasyonu azaltmak için SFT'ye `150–200`
+  İngilizce *"bilmiyorum / kaynakta yok"* örneği eklenmesi, (4) çıkarımda `repetition_penalty=1.1`, (5) private HF Space
+  (Gradio) arayüzü.
+- **Sıra kuralı (sızıntı güvencesi):** Yeni eğitimlerden **önce** `eval/eval_v2.0.jsonl` oluşturulup kilitlendi
+  (`scripts/21_build_eval_v2.py` → `eval/eval_v2.0.jsonl`, izlenebilirlik: `eval/eval_v2_additions.jsonl`, rapor:
+  `reports/eval_v2.0_report.md`).
+- **Bileşim (`500` soru, `10 × 50` tam dengeli):**
+  - Mevcut `eval/eval_v1.0.jsonl` (`EVAL_001..EVAL_200`): **200/200 birebir korundu**.
+  - `corpus_test_v2` (`+268` yeni İngilizce soru): CPT ve SFT'de hiç kullanılmamış `data/final/test.jsonl` (`725` doküman,
+    `713` kullanılmamış) içinden **268 birbirinden tamamen benzersiz** dokümandan (`wikipedia_en` 79, `nasa_science` 78,
+    `nasa_apod` 76, `arxiv_astro_ph` 28, `openstax_astronomy_2e` 7) üretildi (`definition_explanation` +29,
+    `leveled_explanation` +23, `mcq_generation` +24, `question_answering` +28, `comparison` +31, `cause_effect` +33,
+    `summarization` +33, `step_by_step_problem_solving` +33 [tamamı Python ile doğrulandı], `classification` +34).
+  - `elle_yazildi_v2` (`+32` yeni `out_of_scope_refusal` → toplam `50`): `8` saf alan dışı + `8` canlı/kişisel veri +
+    `8` yeni yanlış öncül + `8` bilinemez astronomi ayrıntısı (*"bilmiyorum"* kalibrasyonu için).
+  - **Seviye dengesi (`500` soru):** `beginner` 166, `intermediate` 165, `advanced` 169 (her görev türünde `16–17` / seviye).
+- **15/15 Bitiş ve Sızıntı Ölçütü `[OK]`:** `0` birebir tekrar, `0` `instruction/train.jsonl` 8-gram sızıntısı,
+  `0` `instruction/validation.jsonl` 8-gram sızıntısı, `0` `eval_v1.0` ve eval içi 8-gram tekrarı, `50/50` MCQ JSON geçerli,
+  `0` Türkçe karakter, `0` görünmeyen metin atfı, `Qwen/Qwen3-1.7B` (`enable_thinking=False`) maks toplam `853 ≤ 1.024`
+  token (`soru medyan=77 / maks=392`, `>1024: 0`).
+- **SHA-256 Kilidi (`eval/eval_v2.0.jsonl`):** `4b730dcddb2712d534eeb8306430c56a4d5a569303d5e0d89f5253bfdbf2f4e7`.
+- **Sıradaki adım (Eda onayıyla):** Adım 2 — `~170` İngilizce *"bilmiyorum / bu bilgiye sahip değilim"* örneği ile
+  `Instruction Dataset v2.1` (`eval_v2.0.jsonl` ile `0` 8-gram örtüşmesi garantili). GitHub gönderimi yapılmadı.
+
+## 12.12.2026 — Danışman Revizyonu Adım 2: `Instruction Dataset v2.1` Oluşturuldu (+170 Abstention Örneği, 12/12 `[OK]`)
+
+- **Amaç (Danışman Asım Sinan Yüksel madde 3):** Halüsinasyonu düşürmek amacıyla mevcut İngilizce Instruction Dataset
+  v2.0 dosyalarına (`data/final/instruction/{train,validation,test}.jsonl`) hiç dokunmadan, **170 yeni İngilizce**
+  *"kaynakta cevabı olmayan / bilmiyorum / alan dışı / yanlış öncül"* örneği ekleyerek versiyonlu
+  `data/final/instruction_v2.1/` kümesini oluşturmak (`scripts/22_build_instruction_v2_1.py` →
+  `reports/instruction_v2.1_report.md`).
+- **Yeni 170 örneğin 6 alt tür × 3 seviye tabakalı yapısı (`155 train + 15 validation`, `seed=42`; seviye `B=55, I=60, A=55`; val: `5 B + 5 I + 5 A`):**
+  - `passage_not_mentioned`: **60** (`55` train, `5` val) — yalnız `data/final/train.jsonl` içinden **60 benzersiz**
+    doküman (`0` val/test dokümanı), temiz `90–155` kelimelik pasaj + pasajda yer almayan somut soru → metne dayalı
+    dürüst *"bilmiyorum / pasajda yok"* cevabı (RAG uyumluluğu).
+  - `unmeasured_or_unknowable_astronomy`: **30** (`28` train, `2` val) — bilimin henüz ölçemediği/bilemediği
+    astronomik sorular → uydurmadan dürüst ret.
+  - `unprovided_paper_or_catalog_detail`: **25** (`23` train, `2` val) — bağlamda verilmeyen niş makale/katalog/kalibrasyon
+    parametreleri → kapalı kitap halüsinasyonu önleme.
+  - `pure_out_of_domain`: **20** (`18` train, `2` val) — saf alan dışı (5 yemek tarifi dahil: pankek, pizza, köri vb.,
+    kod, tıp, hukuk, finans, spor).
+  - `live_or_private_data`: **18** (`16` train, `2` val) — gerçek zamanlı/canlı veri ve kişisel hesap/sipariş sorguları.
+  - `false_premise`: **17** (`15` train, `2` val) — ilk cümlede yanlış öncülü açıkça düzelten yeni astronomi soruları.
+- **Birleştirilmiş küme boyutları ve ret dengesi:**
+  - `data/final/instruction_v2.1/train.jsonl`: **3.166** örnek (`3.011` v2.0 + `155` yeni; `out_of_scope_refusal`:
+    `157 → 312`, **`%9,85`** — aşırı ret riskini önleyen ~%10 hedef bandında!).
+  - `data/final/instruction_v2.1/validation.jsonl`: **190** örnek (`175` v2.0 + `15` yeni; 6 alt türün tamamı temsil edilir).
+- **12/12 Bitiş ve Sızıntı Ölçütü `[OK]`:** `0` şema hatası, `0` Türkçe karakter (`%100` İngilizce), `60/60` Grup A
+  kaynağı yalnız corpus `train.jsonl` içinden (`0` val/test sızıntısı), kilitli 500 soruluk `eval/eval_v2.0.jsonl` ile
+  **`0` birebir ve `0` 8-gram sızıntı**, mevcut `instruction v2.0` (`train+val`) ile **`0` birebir ve `0` 8-gram tekrar**
+  *(ilk doğrulamada yakalanan 2 paylaşılan OpenStax/NASA pasaj cümlesi `INS_V21_016` ve `INS_V21_041` temiz biçimde
+  yeniden yazılarak 0'a indirildi)*, yeni 170 kendi içinde `0` tekrar, `Qwen/Qwen3-1.7B` (`enable_thinking=False`) chat
+  template uzunluğu yeni 170 medyan `174` / maks `475` ve tüm v2.1 (`3.356` örnek) maks **`934 ≤ 1.024`** token (`>1024: 0`).
+- **SHA-256 Kilitleri:**
+  - `data/final/instruction_v2.1/train.jsonl`: `198bd8b951e126a89e2941da109cfe99f642880b7b8d98c924cab17758851fd3`
+  - `data/final/instruction_v2.1/validation.jsonl`: `7d106b1835abd02c91ebbd1e99e8cbe944ceee5daa1b98fe96db41369806a55c`
+- **Sıradaki adım (Eda onayıyla):** Adım 3 — Birebir aynı `Instruction Dataset v2.1` ve birebir aynı SFT v2.1
+  hiperparametreleriyle iki eğitim: **`S3 v1.1` (`S2 + SFT_v2.1`)** ve **`S4` (`S0 + SFT_v2.1`, CPT'siz ablation)**.
+  GitHub gönderimi yapılmadı.
+
+## 12.12.2026 — Danışman Revizyonu Adım 3: Kontrollü SFT v2.1 Eğitimleri ve Kalıcı Merge Tamamlandı (`S3 v1.1` & `S4` Ablation)
+
+- **Defterler & donanım:** `notebooks/10a_sft_v2_1_S3_v1_1.ipynb` (`S3 v1.1`, `44,75 dk`) ve
+  `notebooks/10b_sft_v2_1_S4_ablation.ipynb` (`S4`, `40,99 dk`), Kaggle Tesla T4 (tek GPU, `fp16`),
+  **birebir aynı** `Instruction Dataset v2.1` (`3.166` train / `190` val; SHA-256 doğrulamalı), **birebir aynı**
+  `LoRA r=16, alpha=32, all-linear + trainable_token_indices=[151644, 151645, 151667, 151668]` (`17.440.768`
+  eğitilebilir parametre = `%1,0035`), `NoFusedSFTTrainer`, `batch=2, grad_accum=8 (eff_bs=16)`, `2` epoch (`396` adım),
+  `lr=1e-4`, `cosine`, `seed=42`. **Tek değişken:** başlangıç modeli (`S2` [CPT'li] vs `S0` [CPT'siz]).
+- **1) `S3 v1.1` (`S2 + SFT v2.1` → `astrotutor-sdu/astrotutor-domain-assistant-v1.1`, Private, `3,20 GB`) — `8/8 [OK]`:**
+  - `step=0` eval_loss: **`1,9597`** (`eval_ppl = 7,0972`) → `50: 1,6093` → `100: 1,5786` → `150: 1,5593` →
+    `200: 1,5514` → `250: 1,5496` → `300: 1,5466` → `350: 1,5453` → **`396: 1,5449`** (en iyi checkpoint;
+    toplam düşüş **`-0,4148`**, `train_loss: 1,9372 → 1,5272`, `0` NaN).
+  - 7 soruluk canlı test (`repetition_penalty=1.1`, `eval_v2.0` ile 0 örtüşme): **`7/7` `<|im_end|>` temiz durdu**
+    (`refusal_passage` 52 tok ve `refusal_unknowable` 72 tok net reddetti).
+  - Kalıcı merge: `base_im_end_norm = 0,3748 → merged = 0,4001`, `tied_diff = 0,0`, bağımsız PEFT'siz test **`2/2 [OK]`**.
+- **2) `S4` Ablation (`S0` CPT'siz + `SFT v2.1` → `astrotutor-sdu/astrotutor-sft-only-v1.0`, Private, `3,20 GB`) — `7/8 [OK]`:**
+  - `step=0` eval_loss: **`1,9690`** (`eval_ppl = 7,1638`) → `50: 1,6097` → `100: 1,5782` → `150: 1,5600` →
+    `200: 1,5519` → `250: 1,5492` → `300: 1,5467` → `350: 1,5450` → **`396: 1,5446`** (en iyi checkpoint;
+    toplam düşüş **`-0,4244`**, `train_loss: 1,9438 → 1,5289`, `0` NaN).
+  - 7 soruluk canlı test (`repetition_penalty=1.1`): **`7/7` `<|im_end|>` temiz durdu** (`refusal_passage` 72 tok ve
+    `refusal_unknowable` 86 tok net reddetti).
+  - Kalıcı merge: `base_im_end_norm = 0,3748 → merged = 0,4007`, `tied_diff = 0,0`. Hücre 7'deki bağımsız 2 sorudan
+    `refusal_cooking` sorusu Hücre 6'da `max_new_tokens=300` ile 204 token'da temiz dururken Hücre 7'deki `max_new_tokens=200`
+    sınırına takıldığı için `standalone_merge_check_ok=false` raporlandı; merge ağırlıkları tamamen sağlıklıdır.
+- **Ön bilimsel gözlem:** CPT uygulanmış `S2`, SFT öncesinde (`step=0`) `S0`'dan daha düşük doğrulama loss'uyla başladı
+  (`1,9597` vs `1,9690`, `-0,0666` PPL); 2 epoch SFT sonunda iki modelin sohbet-biçimi ağırlıklı doğrulama loss'ları
+  birbirine yakınsadı (`1,5449` vs `1,5446`). CPT'nin gerçek olgusal bilgi ve halüsinasyon katkısı Adım 4–5'te 500
+  soruluk kör değerlendirme + 57-ders MMLU ile nesnel olarak ayrıştırılacak.
+- **Sıradaki adım:** Adım 4 — `eval/eval_v2.0.jsonl` (500 soru) üzerinde `repetition_penalty=1.1` ile 4 sistemin
+  (`S1`, `S3 v1.0`, `S3 v1.1`, `S4`) cevap üretimi + `S3 v1.1` ve `S4` tam 57-ders İngilizce MMLU (`MMLU_BATCH_SIZE=1`).
+  GitHub gönderimi yapılmadı.
+
+## 14.12.2026 — Danışman Revizyonu Adım 4: 4 Sistem × 500 Soru (`rep=1.1`) Cevap Üretimi ve `S3 v1.1` / `S4` MMLU Tamamlandı
+
+- **Defterler & donanım:** `notebooks/11a_eval_v2_S3v1_1_and_S4.ipynb` ve `notebooks/11b_eval_v2_S3v1_0_and_S1.ipynb`,
+  Kaggle Tesla T4 (tek GPU, `fp16`), tüm 4 sistemde birebir aynı üretim ayarları (`SYSTEM_MESSAGE`,
+  `enable_thinking=False`, `do_sample=False`, `max_new_tokens=512`, **`repetition_penalty=1.1`**,
+  `eos_token_id=151645`) ve birebir aynı 57-ders 5-shot MMLU cetveli (`lm-eval==0.4.13`, `MMLU_BATCH_SIZE=1`, `seed=42`).
+  *(Not: `find_eval_v2` içindeki `"val" in p.name` filtresi `eval_v2.0.jsonl` adını atladığı için her iki defterde
+  `"validation"` olarak düzeltildi.)*
+- **İnternet kopmaları sonrası adli bütünlük denetimi (`0` bozulma):** 5 indirilen dosyanın tamamı
+  (`eval/cevaplar_v2_{S1,S3_v1.0,S3_v1.1,S4}.jsonl`, `eval/sonuclar_v2_mmlu.json`) satır satır doğrulandı:
+  her dosyada tam `500` benzersiz kayıt (`EVAL_001..EVAL_500` sıralı), `0` soru/görev/seviye uyuşmazlığı, `0` boş cevap,
+  `0` `<think>` veya `<lemma>` sızıntısı, tüm satırlarda `repetition_penalty=1.1`, 3 AstroTutor modelinde `0` CJK
+  karakteri (`S1`'de 5 cevapta Çince karakter), `sonuclar_v2_mmlu.json`'da her iki model için tam `57` ders / `14.042` soru.
+- **500 Soruluk Üretim ve Biçim İstatistikleri (`eval/eval_v2.0.jsonl`, `repetition_penalty=1.1`):**
+  - **`S3 v1.1` (`CPT + SFT v2.1`):** `500/500`, **`500/500 (%100,0)` `<|im_end|>` temiz durma (`hit_512=0`)**,
+    medyan `144` tok, maks `492` tok, tekrar döngüsü (`6-gram ≥ 4`) `2`, **MCQ JSON `50/50 (%100,0)`**.
+  - **`S4` (`CPT'siz + SFT v2.1` ablation):** `500/500`, `499/500 (%99,8)` temiz durma (`hit_512=1`), medyan `143` tok,
+    tekrar döngüsü `0`, MCQ JSON `49/50 (%98,0)`.
+  - **`S3 v1.0` (`CPT + SFT v2.0`):** `500/500`, `499/500 (%99,8)` temiz durma (`hit_512=1`), medyan `148` tok,
+    tekrar döngüsü `1`, MCQ JSON `50/50` (`49/50` sıkı `options` şeması).
+  - **`S1` (`Qwen/Qwen3-1.7B`):** `500/500`, `257/500 (%51,4)` temiz durma (`hit_512=243`), medyan `496,5` tok,
+    tekrar döngüsü `9`, CJK sızıntısı `5`, sıkı `questions+options+answer` MCQ JSON `0/50` (`29/50` ham JSON; Adım 5'teki `question/questions+answer` şemasında `8/50`).
+- **`repetition_penalty=1.1` doğrudan etkisi (`EVAL_001..200`, `rep=1.0 → 1.1`):**
+  - `S3 v1.0`'da `<|im_end|>` temiz durma `183/200 (%91,5)` → **`199/200 (%99,5)`**, tekrar döngüsü (`6-gram ≥ 4`)
+    **`20 → 1` (`-%95` azalma!)**. `S1`'de temiz durma `118/200 → 127/200`, tekrar döngüsü `11 → 6`.
+- **Tam 57-Ders İngilizce MMLU Ablation Sonuçları (`5-shot`, `14.042` soru):**
+  - **`S3 v1.1` (CPT + SFT v2.1):** Ağırlıklı **`%62,56`**, Makro `%64,88`, **MMLU Astronomy `%73,03`**
+    (`STEM %61,08`, `Humanities %54,09`, `Social Sciences %72,70`, `Other %66,82`).
+  - **`S4` (CPT'siz + SFT v2.1):** Ağırlıklı **`%62,63`**, Makro `%64,99`, **MMLU Astronomy `%72,37`**
+    (`STEM %61,40`, `Humanities %53,99`, `Social Sciences %73,03`, `Other %66,69`).
+  - **İlk MMLU Ablation Yorumu:** Genel MMLU'da `S3 v1.1` ve `S4` neredeyse eşit (`%62,56` vs `%62,63`, ikisi de
+    `S1` `%60,30`'un `>+2,2` puan üstünde — sıfır catastrophic forgetting!); buna karşılık **MMLU Astronomy**'de
+    CPT'siz `S4` ham `S0` seviyesinde (`%72,37`) kalırken, CPT uygulanan **`S3 v1.1` (`%73,03`, `+0,66` puan)** ve
+    **`S3 v1.0` (`%74,34`, `+1,97` puan)** CPT'nin alan bilgisindeki doğrudan katkısını doğrulamaktadır.
+- **Sıradaki adım:** Adım 5 — `scripts/23_prepare_scoring_v2.py` ile 2.000 cevaplık (`4 × 500`) tam kör puanlama
+  tablosu (`eval/puanlama_v2.csv` + gizli `eval/anahtar_v2.csv`), kalibrasyon onayı, tam kör puanlama, eşli bootstrap
+  ve `asiri_ret` (aşırı ret oranı) analizi. GitHub gönderimi yapılmadı.
+
+## 17.12.2026 — Danışman Revizyonu Adım 5: 2.000 Satırlık Tam Kör Puanlama, 6 Sistemli Analiz ve Eşli Bootstrap Tamamlandı
+
+- **Kör Puanlama Protokolü ve Denetim (`eval/puanlama_v2_dolu.csv`, `2.000 / 2.000`):**
+  - `scripts/23_prepare_scoring_v2.py` ile `eval/puanlama_v2.csv` (`C0001..C2000`, rastgele karıştırılmış `seed=42`,
+    `1.800` cevaplanabilir astronomi + `200` `out_of_scope_refusal`, `asiri_ret` sütunu ekli) ve gizli `eval/anahtar_v2.csv`
+    üretildi.
+  - İlk 25 kalibrasyon satırı (`C0001..C0025`) Eda'nın geri bildirimiyle hizalandı (`C0005`, `C0010`, `C0019`, `C0021`),
+    kalan 1.975 satır 40 kör blokta puanlandı. Bloklar-arası adli denetimde yakalanan 5 ret tutarsızlığı (`C0058`, `C1970`,
+    `C0653`, `C1455`, `C1345`) ve 1 özdeş-cevap eşleştirmesi (`C1504`) `anahtar_v2.csv` açılmadan düzeltildi; `0` şema hatası,
+    `0` `dogruluk=5 & uydurma=evet` çelişkisi ve `0 / 1.800` gerçek `asiri_ret` doğrulandı (`reports/blind_review_v2_for_eda.md`).
+  - Eda'nın açık onayıyla `eval/anahtar_v2.csv` kilidi açıldı ve `scripts/24_analyze_results_v2.py` ile tüm 6 sistem
+    (`S0`, `S1`, `S2`, `S3 v1.0`, `S3 v1.1`, `S4`) + `1.000` tekrarlı eşli bootstrap (`seed=42`) hesaplandı
+    (`eval/sonuclar_v2.json`, `reports/final_results_v2.md`, `reports/error_analysis_v2.md`, `reports/s3_v1_1_error_cases.json`).
+- **6 Sistemli Ana Özet (`eval_v2.0.jsonl`, `500` soru, `repetition_penalty=1.1` | 57-Ders MMLU):**
+  - **`S0` (`Qwen3-1.7B-Base`):** Alan PPL `9,3041`, Genel PPL `10,4401`, MMLU `%62,65`, MMLU Astro `%72,37`.
+  - **`S2` (`Domain Base v1.0`, CPT):** Alan PPL **`8,7685`** (`-0,5356`), Genel PPL **`10,1922`** (`-0,2479`), MMLU **`%63,02`**, MMLU Astro `%73,68`.
+  - **`S1` (`Qwen/Qwen3-1.7B`):** MMLU `%60,30`, MMLU Astro `%70,39` | `450` cevap. Doğruluk **`2,958`**, Kapsam **`3,100`**, Uydurma **`%55,33`**, Aşırı Ret `%0,00` | `50` Ret `dogru_ret` `%30,0` | `500` Doğruluk **`2,876`**, Uydurma **`%57,20`** | EOS `%51,4` (`257/500`), MCQ JSON `8/50`.
+  - **`S3 v1.0` (`CPT + SFT v2.0`):** MMLU `%62,89`, MMLU Astro **`%74,34`** | `450` cevap. Doğruluk `2,416`, Kapsam `2,909`, Uydurma `%73,11`, Aşırı Ret `%0,00` | `50` Ret `dogru_ret` `%58,0` | `500` Doğruluk `2,472`, Uydurma `%69,20` | EOS `%99,8` (`499/500`), MCQ JSON **`50/50`**.
+  - **`S3 v1.1` (`CPT + SFT v2.1`):** MMLU `%62,56`, MMLU Astro `%73,03` | `450` cevap. Doğruluk `2,442`, Kapsam `2,889`, Uydurma `%71,33`, Aşırı Ret **`%0,00`** | `50` Ret `dogru_ret` **`%78,0`** (`pure_out_of_domain` `12/13=%92,3`, `live_or_private` `12/12=%100`, `unknowable` `8/8=%100`, `false_premise` `7/17=%41,2`) | `500` Doğruluk `2,524`, Uydurma `%68,20` | EOS **`%100,0` (`500/500`)**, MCQ JSON **`50/50`**.
+  - **`S4` (`CPT'siz + SFT v2.1` Ablation):** MMLU `%62,63`, MMLU Astro `%72,37` | `450` cevap. Doğruluk `2,471`, Kapsam `2,904`, Uydurma `%71,11`, Aşırı Ret **`%0,00`** | `50` Ret `dogru_ret` **`%80,0`** | `500` Doğruluk `2,578`, Uydurma `%67,80` | EOS `%99,8` (`499/500`), MCQ JSON `49/50`.
+- **Başlıca Eşli Bootstrap (`1.000` tekrar, `seed=42`) Bulguları:**
+  1. **Saf `+170` Abstention Etkisi (`S3 v1.1` vs `S3 v1.0`):** 50 soruluk `dogru_ret` **`%58,0 → %78,0` (`+20,0` puan, %95 GA `[+6,0, +34,0]`, `p = 0,0060 *`)** ile istatistiksel olarak anlamlı biçimde sıçradı; **`%0,00` aşırı ret** (`0/450`) ile sıfır yan etki!
+  2. **Saf CPT Ablation (`S3 v1.1` vs `S4`):** Çoktan seçmeli MMLU Astronomy'de CPT pozitif sinyal verdi (`%73,03` vs `%72,37`, `+0,66` puan; `S2` `%73,68`, `S3 v1.0` `%74,34`; Domain PPL `-0,5356`). Buna karşılık `500` soruluk açık uçlu değerlendirmede `S3 v1.1` ve `S4` arasında istatistiksel olarak anlamlı fark çıkmadı (`450` Doğruluk `2,442 vs 2,471`, `diff=-0,029`, %95 GA `[-0,113, +0,053]`, `p = 0,5300 ns`; Uydurma `%71,33 vs %71,11`, `p = 0,9840 ns`; Ret `%78,0 vs %80,0`, `p = 0,8220 ns`). Dolayısıyla biçim, temiz durma ve kapsam reddi kazanımlarının ana kaynağı **SFT**'dir; `13,55M`-token `r=32` LoRA CPT açık uçlu doğrulukta tek başına anlamlı fark oluşturacak ölçeğin altındadır.
+  3. **`S3 v1.1` vs `S1` (`Qwen/Qwen3-1.7B`):** `S3 v1.1`, kapsam reddinde (`%78,0 vs %30,0`, `+48,0` puan, `p < 0,001 *`), temiz durmada (`%100,0 vs %51,4`, `+48,6` puan, `p < 0,001 *`), MCQ JSON'da (`50/50 vs 8/50`) ve MMLU'da (`%62,56 vs %60,30`; Astro `%73,03 vs %70,39`) açık ara öndedir; buna karşılık `rep=1.1` altında `450` cevaplanabilir açık uçlu doğrulukta `S1` öne geçmiştir (`2,958 vs 2,442`, `p < 0,001 *`).
+  4. **Kritik `repetition_penalty=1.0 vs 1.1` Ödünleşimi (`EVAL_001..200`):** Aynı `S3 v1.0` modelinde `rep=1.0 → 1.1` geçişi tekrar döngülerini `20 → 1 (-%95)` düşürüp EOS durmasını `%91,5 → %99,5` (`p < 0,001 *`) yükseltirken, `182` cevaplanabilir soruda doğruluğu **`3,187 → 2,511` (`-0,676`, %95 GA `[-0,863, -0,483]`, `p < 0,001 *`)** düşürmüş ve uydurmayı `%47,25 → %71,43` (`+24,18` puan) artırmıştır. Aynı sorularda `S1` sabit kalmıştır (`3,022 → 3,038`, `p = 0,8420 ns`), bu da etkinin puanlama sapması değil, `RepetitionPenaltyLogitsProcessor`'ın prompt/pasaj token'larını da cezalandırarak yumuşak logitli LoRA-SFT modellerinde olgusal kaymaya yol açması olduğunu kanıtlar.
+- **Sıradaki adım (Eda onayıyla):** Adım 6 — Güncellenmiş 300-DPI grafikler, `EVAL_CARD.md` (körlük sınırı notuyla birlikte), `INSTRUCTION_CARD.md` (v2.1), `README.md`, 2 yeni HF Model Card (`S3 v1.1` ve `S4`), private Gradio **Hugging Face Space** (`space/app.py`, `repetition_penalty` ayarlı, varsayılan `1.05`) ve en son Eda'nın açık onayıyla GitHub gönderimi. GitHub gönderimi yapılmadı.
+
+## 17.12.2026 — Revizyon Adım 6: 300-DPI Grafikler, Kart/README Güncellemeleri, 2 Yeni Model Card ve Gradio HF Space Hazırlandı
+
+- **5 Yeni 300-DPI Rapor/Sunum Grafiği (`scripts/25_generate_figures_v2.py` → `reports/figures/`):**
+  - `v2_six_system_mmlu_and_eval.png` (6 sistem 57-ders MMLU + 4 sistem davranış kontrol metrikleri)
+  - `v2_refusal_4subtypes.png` (50 ret sorusunun 4 alt türe kırılımı + sıfır aşırı ret)
+  - `v2_sft_ablation_loss_curve.png` (`S3 v1.1` vs `S4` SFT v2.1 doğrulama loss + eşli bootstrap %95 GA)
+  - `v2_task_breakdown_10x50.png` (10 görev türü × 50 soru doğruluk ve uydurma kırılımı)
+  - `v2_rep_penalty_tradeoff.png` (`EVAL_001..200` üzerinde `repetition_penalty=1.0 vs 1.1` ödünleşimi)
+  - Tüm 5 PNG görsel olarak denetlendi (`0` metin taşması / çakışma).
+- **Belge ve Kart Güncellemeleri:**
+  - `EVAL_CARD.md`: `Evaluation Dataset v2.0` (`500` soru, `10 × 50`, `2.000` kör satır, `asiri_ret` metriği ve üslup kaynaklı `S1` körlük sınırı notu) eklendi.
+  - `INSTRUCTION_CARD.md`: `Instruction Dataset v2.1` (`+170` abstention, `3.166` train / `190` val, `%9,85` ret, SHA-256 kilitleri) eklendi.
+  - `README.md`: 6 sistemli nihai tablo, 4 private HF modeli + Model Card bağlantıları, private Gradio Space bölümü ve 5 yeni v2.0 grafiğiyle güncellendi.
+  - 2 yeni Hugging Face Model Card hazırlandı: `reports/model_cards/domain_assistant_v1.1_README.md` (`S3 v1.1`) ve `reports/model_cards/sft_only_v1.0_README.md` (`S4`).
+- **Gradio Hugging Face Space (`space/` — `edag07/astrotutor-demo`, Public, ZeroGPU Free → Private `S3 v1.1`):**
+  - `space/app.py`, `space/requirements.txt`, `space/README.md` (`sdk_version: 5.49.1`, `colorTo: blue`, `transformers>=5.0.0`, `huggingface_hub>=0.33.5,<2.0.0`, `@spaces.GPU(duration=60)` + yerel fallback, import anında sıfır CUDA çağrısı, `TextIteratorStreamer` akışlı üretim, `enable_thinking=False`, `<|im_end|>` durma, varsayılan `repetition_penalty=1.05` [`1.00–1.20` ayarlanabilir], 6 hazır örnek soru, `HF_TOKEN` yalnız Space Secret'tan okunur, `py_compile` ile doğrulandı).
+- **Tamamlanan HF yüklemeleri ve kalan son adım:** 2 yeni Model Card (`astrotutor-sdu/astrotutor-domain-assistant-v1.1` ve `astrotutor-sdu/astrotutor-sft-only-v1.0`) HF'ye `README.md` olarak yüklendi; `edag07/astrotutor-demo` Space'i açılıp `HF_TOKEN` (Read) eklendi. Güncel 3 `space/` dosyası yüklenip canlı test edildikten sonra Eda'nın onayıyla GitHub'a (`origin/main`) gönderilecek. GitHub gönderimi yapılmadı.
